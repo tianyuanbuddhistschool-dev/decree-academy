@@ -63,7 +63,7 @@ const App = {
   _preloadRun(lang, silent){
     const list = (this.data || [])
       .filter(r => (r[lang]||'').trim().length >= 10)
-      .map(r => ({i:r.i, url:`audio/verses/${r.i}_${lang}.mp3`}));
+      .map(r => ({i:r.i, url:this.verseUrl(r.i, lang)}));
     if(!list.length) return;
     this.preload = {running:true, lang, done:0, total:list.length, ok:0, fail:0, cancelled:false};
     if(!silent) this._showPreloadBar();
@@ -588,7 +588,12 @@ const App = {
   },
 
   // MP3 路徑
-  verseAudioPath(i){ return `audio/verses/${i}_${this.lang}.mp3`; },
+  // 2026-12-13 目錄修復：呢批段號文字改過，音檔要重新下載（避 SW 舊 cache）
+  TOCFIX: [40,43,46,49,52,55,58,61,64,67,70,73,76,79,82,85,88,91,94,97,100,103,106,109,112,115,118,121,124,127,130,135,138,141,144,147,150,153,156,159,162,165,168,171,174,177,180,183,186,189,195,198,201,204,208,211,214,217,220,223,226,229,232,235,238,241,244,250,253,256,259,262,265,268,271,274,277,280,283,286,289,292,298,301,304,307,310,313,316,319,322,325,367,370,373,376,379,382,385,388,391,394,398,402,574,634,637,899,945,951,954,1069,1089,1092,1145,1148,1396,1399,1411,1421,1691,1694,1757,1760,1768,2267,2279,2295,2605,2608,2719,2738,2787,2845,2879,2890,2893,2976,3100,3140,3143],
+  verseUrl(i, lg){
+    return `audio/verses/${i}_${lg}.mp3` + (this.TOCFIX.indexOf(i) >= 0 ? '?v=tocfix1' : '');
+  },
+  verseAudioPath(i){ return this.verseUrl(i, this.lang); },
   lessonAudioPath(id){ return `audio/lessons/${id}_${this.lang}.mp3`; },
 
   // 嘗試播 MP3；失敗（404/解碼錯）→ fallback TTS
