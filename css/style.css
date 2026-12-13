@@ -164,3 +164,55 @@ main{max-width:860px;margin:0 auto;padding:22px 18px 40px}
 .modal-actions{display:flex;gap:10px;margin-top:22px}
 .modal-btn{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);color:var(--ink);font-size:14px;background:var(--panel2)}
 .modal-btn.primary{background:var(--gold);color:#1a1508;font-weight:600;border-color:var(--gold)}
+
+/* ===== 3D 立體 + 隱隱發光（聖火令視覺升級） ===== */
+.hero-logo-wrap{display:flex;justify-content:center;margin-bottom:10px;position:relative}
+.hero-logo{width:180px;height:180px;object-fit:contain;border-radius:50%;
+  filter:drop-shadow(0 8px 24px rgba(216,178,92,.45)) drop-shadow(0 0 40px rgba(140,80,200,.25));
+  animation:logoGlow 4s ease-in-out infinite}
+@keyframes logoGlow{
+  0%,100%{filter:drop-shadow(0 8px 24px rgba(216,178,92,.40)) drop-shadow(0 0 34px rgba(140,80,200,.22))}
+  50%{filter:drop-shadow(0 10px 30px rgba(216,178,92,.62)) drop-shadow(0 0 54px rgba(160,100,220,.38))}
+}
+
+/* 3D 立體文字 */
+.t3d{
+  color:#f2d488;
+  text-shadow:
+    0 1px 0 #c99a3f,
+    0 2px 0 #b9882f,
+    0 3px 0 #a3761f,
+    0 4px 0 #8d6417,
+    0 5px 0 #775213,
+    0 8px 10px rgba(0,0,0,.55),
+    0 0 22px rgba(216,178,92,.55),
+    0 0 42px rgba(216,178,92,.28);
+  letter-spacing:.08em;
+}
+.hero-title.t3d{animation:txtGlow 5s ease-in-out infinite}
+@keyframes txtGlow{
+  0%,100%{text-shadow:0 1px 0 #c99a3f,0 2px 0 #b9882f,0 3px 0 #a3761f,0 4px 0 #8d6417,0 5px 0 #775213,0 8px 10px rgba(0,0,0,.55),0 0 22px rgba(216,178,92,.50),0 0 42px rgba(216,178,92,.25)}
+  50%{text-shadow:0 1px 0 #c99a3f,0 2px 0 #b9882f,0 3px 0 #a3761f,0 4px 0 #8d6417,0 5px 0 #775213,0 8px 10px rgba(0,0,0,.55),0 0 30px rgba(216,178,92,.72),0 0 58px rgba(216,178,92,.40)}
+}
+
+/* 品牌 logo 小圖 */
+.brand-logo{width:34px;height:34px;border-radius:50%;object-fit:cover;
+  filter:drop-shadow(0 0 8px rgba(216,178,92,.5))
+}
+
+/* 漸變金色文字（章節標題） */
+.gold-grad{
+  background:linear-gradient(180deg,#f7e1a0 0%,#d8b25c 45%,#a97f2e 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(216,178,92,.35));
+}
+.lesson-title{background:linear-gradient(180deg,#f7e1a0,#d8b25c 55%,#b8862f);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.6));font-weight:600}
+.step-title{color:#a8dc9f;text-shadow:0 1px 0 #4d7049,0 0 12px rgba(143,201,138,.35)}
+.section-title{text-shadow:0 1px 0 #6a5a2a,0 0 10px rgba(216,178,92,.25)}
+
+@media(prefers-reduced-motion:reduce){
+  .hero-logo,.hero-title.t3d{animation:none}
+}

@@ -1,0 +1,14 @@
+{
+  "name": "聖火令 · 教導中心",
+  "short_name": "聖火令",
+  "description": "四語言神聖法令集教學系統 — 連結高我",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0d0b",
+  "theme_color": "#0d0f0d",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

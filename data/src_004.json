@@ -1,0 +1,1082 @@
+[
+ {
+  "i": 480,
+  "en": "store.SummitLighthouse.org",
+  "yue": "store.SummitLighthouse.org",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 481,
+  "en": "www.SummitLighthouse.org",
+  "yue": "www.SummitLighthouse.org",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 482,
+  "en": "E-mail: TSLinfo@TSL.org",
+  "yue": "E-mail: TSLinfo@TSL.org",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 483,
+  "en": "Guide to the Seven Rays",
+  "yue": "七道光指南",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 484,
+  "en": "RAY",
+  "yue": "道光",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 485,
+  "en": "1ST",
+  "yue": "第一",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 486,
+  "en": "2ND",
+  "yue": "第二",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 487,
+  "en": "3RD",
+  "yue": "第三",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 488,
+  "en": "4TH",
+  "yue": "第四",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 489,
+  "en": "5TH",
+  "yue": "第五",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 490,
+  "en": "6TH",
+  "yue": "第六",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 491,
+  "en": "7TH",
+  "yue": "第七",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 492,
+  "en": "COLOR",
+  "yue": "顏色",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 493,
+  "en": "Blue",
+  "yue": "藍",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 494,
+  "en": "Yellow",
+  "yue": "黃",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 495,
+  "en": "Pink",
+  "yue": "粉紅",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 496,
+  "en": "White",
+  "yue": "白",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 497,
+  "en": "Green",
+  "yue": "綠",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 498,
+  "en": "Purple and Gold",
+  "yue": "紫與金",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 499,
+  "en": "Violet",
+  "yue": "紫羅蘭",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 500,
+  "en": "DAY",
+  "yue": "日",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 501,
+  "en": "Tuesday",
+  "yue": "星期二",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 502,
+  "en": "Sunday",
+  "yue": "星期日",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 503,
+  "en": "Monday",
+  "yue": "星期一",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 504,
+  "en": "Friday",
+  "yue": "星期五",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 505,
+  "en": "Wednesday",
+  "yue": "星期三",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 506,
+  "en": "Thursday",
+  "yue": "星期四",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 507,
+  "en": "Saturday",
+  "yue": "星期六",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 508,
+  "en": "CHAKRA",
+  "yue": "脈輪",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 509,
+  "en": "Throat",
+  "yue": "喉輪",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 510,
+  "en": "Crown",
+  "yue": "頂輪",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 511,
+  "en": "Heart",
+  "yue": "心輪",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 512,
+  "en": "Base-of-the-Spine",
+  "yue": "海底輪",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 513,
+  "en": "Third-Eye",
+  "yue": "第三眼",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 514,
+  "en": "Solar-Plexus",
+  "yue": "太陽神經叢",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 515,
+  "en": "Seat-of-the-Soul",
+  "yue": "靈魂之座",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 516,
+  "en": "CHOHAN",
+  "yue": "喬漢",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 517,
+  "en": "El Morya",
+  "yue": "埃爾莫里亞",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 518,
+  "en": "Lan to",
+  "yue": "蘭託",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 519,
+  "en": "Paul the Venetian",
+  "yue": "威尼斯人保羅",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 520,
+  "en": "Serapis Bey",
+  "yue": "塞拉皮斯貝",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 521,
+  "en": "Hilarion",
+  "yue": "希拉里昂",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 522,
+  "en": "Nada",
+  "yue": "娜達",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 523,
+  "en": "Saint Germain",
+  "yue": "聖日耳曼",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 524,
+  "en": "ARCHANGEL",
+  "yue": "大天使",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 525,
+  "en": "Michael and Faith",
+  "yue": "邁克爾與信德",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 526,
+  "en": "Jophiel and Christine",
+  "yue": "喬菲爾與克莉絲汀",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 527,
+  "en": "Chamuel and Charity",
+  "yue": "查穆爾與仁愛",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 528,
+  "en": "Gabriel and Hope",
+  "yue": "加百列與希望",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 529,
+  "en": "Raphael and Mother Mary",
+  "yue": "拉斐爾與聖母瑪利亞",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 530,
+  "en": "Uriel and Aurora",
+  "yue": "烏列爾與奧羅拉",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 531,
+  "en": "Zadkiel and Holy Amethyst",
+  "yue": "薩基爾與神聖紫晶",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 532,
+  "en": "ELOHIM",
+  "yue": "伊洛欣",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 533,
+  "en": "Hercules and Amazonia",
+  "yue": "赫拉克勒斯與亞馬遜妮婭",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 534,
+  "en": "Apollo and Lumina",
+  "yue": "阿波羅與盧米娜",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 535,
+  "en": "Heros and Amora",
+  "yue": "赫羅斯與阿莫拉",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 536,
+  "en": "Purity and Astrea",
+  "yue": "純淨與阿斯特蕾亞",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 537,
+  "en": "Cyclopea and Virginia",
+  "yue": "西克洛比亞與維吉妮婭",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 538,
+  "en": "Peace and Aloha",
+  "yue": "和平與阿洛哈",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 539,
+  "en": "Arcturus and Victoria",
+  "yue": "大角星與維多利亞",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 540,
+  "en": "QUALITIES",
+  "yue": "品質",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 541,
+  "en": "Protection, Perfection, Power, Will of God, Faith",
+  "yue": "保護、完美、力量、上帝旨意、信心",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 542,
+  "en": "Illumination, Wisdom, Knowledge, Understanding",
+  "yue": "啟明、智慧、知識、悟性",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 543,
+  "en": "Love, Devotion, Creativity, Beauty",
+  "yue": "愛、奉獻、創意、美",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 544,
+  "en": "Purity, Discipline, Wholeness, Joy",
+  "yue": "純淨、紀律、完全、喜樂",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 545,
+  "en": "Truth, Healing, Precipitation, Abundance, Science, Vision",
+  "yue": "真理、醫治、顯化、豐盛、科學、遠見",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 546,
+  "en": "Service, Ministration, Peace, Brotherhood, Resurrection",
+  "yue": "服務、服事、和平、兄弟情誼、復活",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 547,
+  "en": "Freedom, Transmutation, Mercy, Forgiveness, Justice, Alchemy",
+  "yue": "自由、轉化、慈悲、寬恕、正義、煉金術",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 548,
+  "en": "RUBY RAY PREAMBLE",
+  "yue": "紅寶石道光序文",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 549,
+  "en": "In the name I AM THAT I AM Elohim,",
+  "yue": "奉我是那我是伊洛欣之名，",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 550,
+  "en": "Saint Germain, Portia, Guru Ma, Lanello, Padma Sambhava, Kuan Yin and the Five Dhyani Buddhas In the name I AM THAT I AM Sanat Kumara,",
+  "yue": "聖日耳曼、波蒂婭、上師瑪、拉內洛、蓮花生大士、觀音同五方佛，奉我是那我是薩納特庫瑪拉之名，",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 551,
+  "en": "Gautama Buddha, Lord Maitreya, Jesus Christ Om Vairochana • Akshobhya • Ratnasambhava",
+  "yue": "喬達摩佛陀、彌勒主、耶穌基督 Om 毘盧遮那 • 阿閦 • 寶生",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 552,
+  "en": "Amitabha • Amoghasiddhi • Vajrasattva Om",
+  "yue": "阿彌陀 • 不空成就 • 金剛薩埵 Om",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 553,
+  "en": "SEALING OF THE DECREE SESSION",
+  "yue": "法令環節之封印",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 554,
+  "en": "Our beloved Father, we call to the holy angels who serve at Thy Throne of Grace to receive now, by the heart of our own Holy Christ Self, the full-gathered momentum of our prayer.",
+  "yue": "我哋親愛嘅天父，我哋呼請喺禰恩典寶座前服事嘅聖天使，懇請佢哋此刻透過我哋自己神聖基督自我嘅心，領受我哋禱文所匯聚嘅圓滿動能。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 555,
+  "en": "Let this decree session to Saint Michael the Archangel be multiplied now by the immaculate heart of Mary, by the sacred heart of Jesus, by the purple fiery heart of Saint Germain, by the magnanimous heart of Lanello, the obedient heart of Godfre, the pure hearts of Saint Therese of Lisieux and all saints ascended, and the just and true and faithful and righteous hearts of all saints unascended.",
+  "yue": "願呢個獻畀大天使聖邁克爾嘅法令環節，此刻因瑪利亞無玷之心、耶穌神聖之心、聖日耳曼紫色火焰之心、拉內洛寬宏之心、戈德弗裏順服之心、裏修的聖德蘭同所有已揚升聖者純潔之心，以及所有未揚升聖者公義、真實、忠信、正直之心，而倍增。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 556,
+  "en": "In the name of the living Word, let our prayers be caught up in the very heart of the Cosmic Christ Lord Maitreya and be sealed in the very heart of Archangel Michael for use in those hours when loved ones and Lightbearers are in need of an immediate transfusion of Light and the protection of the Captain of the LORD’s Hosts.",
+  "yue": "奉活潑之道之名，願我哋嘅禱文被接入宇宙基督彌勒主嘅心，並封印喺大天使邁克爾嘅心中，以備親人同持光者需要即時輸注之光同上主軍隊統帥嘅保護嘅時刻使用。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 557,
+  "en": "So let this reservoir of our decrees of Light in your heart, O mighty angel of the sacred fire, O beloved Maitreya, now be for the healing of nations, the protection of the Holy Church, the faithful and true witnesses, and the Ascended Masters’ activity on planet earth.",
+  "yue": "所以，願呢個貯存喺你心中嘅我哋光之法令寶庫，啊神聖火焰嘅大能天使，啊親愛嘅彌勒，此刻用於醫治萬國、保護神聖教會、忠信真實嘅見證人，以及揚升大師喺地球上嘅作為。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 558,
+  "en": "In the name of the entire Spirit of the Great White Brotherhood, I consecrate these hearts as chalices of the living Light of Archangel Michael and his dynamic decrees through us. So it is done in the name of the Father, the Son, the Holy Spirit, and the Mother. Amen.",
+  "yue": "奉偉大白色兄弟會全體之靈之名，我將呢啲心奉獻為大天使邁克爾活潑之光同佢透過我哋所發有力法令嘅聖杯。願此成就，奉天父、聖子、聖靈同天母之名。阿們。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 559,
+  "en": "General Decrees",
+  "yue": "一般法令",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 560,
+  "en": "Personal • Summit Lighthouse • World Action",
+  "yue": "個人 • 山頂燈塔 • 世界作為",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 561,
+  "en": "Secret Chamber of the Heart",
+  "yue": "心之祕室",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 562,
+  "en": "The Eighth Ray",
+  "yue": "第八道光",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 563,
+  "en": "The Buddha and the Mother",
+  "yue": "佛陀與天母",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 564,
+  "en": "Chart of Your Divine Self",
+  "yue": "你神聖自我之圖表",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 565,
+  "en": "0.01 VIOLET FIRE AND TUBE OF LIGHT DECREE by the Ascended Master Saint Germain",
+  "yue": "0.01 紫火與光之管法令　揚升大師聖日耳曼",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 566,
+  "en": "O my constant, loving I AM Presence, thou Light of God above me whose radiance forms a circle of fire before me to light my way:",
+  "yue": "啊，我恆常、慈愛嘅我是臨在，禰係我上方嘅上帝之光，禰嘅光輝喺我面前形成一道火圈，照亮我嘅道路：",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 567,
+  "en": "I AM faithfully calling to thee to place a great pillar of Light from my own Mighty I AM God Presence all around me right now today! Keep it intact through every passing moment, manifesting as a shimmering shower of God’s beautiful Light through which nothing human can ever pass. Into this beautiful electric circle of divinely charged energy direct a swift upsurge of the violet fire of Freedom’s forgiving, transmuting flame!",
+  "yue": "我是忠信地呼請禰，此刻今日將一道巨大嘅光柱，由我自身大能我是上帝臨在發出，環繞我四面！願佢於每一消逝嘅時刻保持完整，顯現為上帝美麗之光嘅閃耀光雨，任何人類之物都無法通過。願自由嘅寬恕、轉化火焰嘅紫火，迅速湧入呢個美麗、帶電、蘊含神聖能量嘅圓圈！",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 568,
+  "en": "Cause the ever expanding energy of this flame projected downward into the forcefield of my human energies to completely change every negative condition into the positive polarity of my own Great God Self! Let the magic of its mercy so purify my world with Light that all whom I contact shall always be blessed with the fragrance of violets from God’s own heart in memory of the blessed dawning day when all discord—cause, effect, record, and memory—is forever changed into the Victory of Light and the peace of the ascended Jesus Christ.",
+  "yue": "願呢道火焰不斷擴展嘅能量，向下投射入我人性能量嘅力場，將一切負面境況完全轉為我偉大上帝自我嘅正面極性！願佢慈悲嘅妙力以光淨化我嘅世界，使我所接觸嘅所有人都常得祝福，領受由上帝自身之心而嚟嘅紫羅蘭花香，以紀念嗰個受福嘅黎明之日——屆時一切不和諧，因、果、紀錄同記憶，都永遠轉化為光之勝利同已揚升耶穌基督嘅平安。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 569,
+  "en": "I AM now constantly accepting the full power and manifestation of this fiat of Light and calling it into instantaneous action by my own God-given free will and the power to accelerate without limit this sacred release of assistance from God’s own heart until all men are ascended and God-free in the Light that never, never, never fails!",
+  "yue": "我是此刻恆常接受呢道光之敕令嘅完全力量同顯化，並以我自己上帝所賜嘅自由意志，呼請佢即時付諸行動，以無限加速嘅力量，推動由上帝自身之心而嚟呢個神聖援助嘅釋放，直到所有人喺永不、永不、永不失效嘅光中揚升，並在上帝裏得自由！",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 570,
+  "en": "This decree was released with the dictation by the Elohim of Peace given January 3, 1965. The Elohim of Peace expressed his desire that all connected with The Summit Lighthouse and with Saint Germain learn how to place the Great Sun Disc over the solar plexus. He said: “I would like you to learn how to magnify the power of that disc of Light so that you are not so vulnerable to the onslaughts of others....When peace has gone, everything has gone and there is nothing left. And only when you come to a point where once again, through the power of interior equilibrium, you have found your balance does the power of peace begin to flow and do you start again to build those wondrous castles in the air—castles of hope—that may well materialize into the blessings you seek because you have kept the peace.”",
+  "yue": "呢條法令喺 1965 年 1 月 3 日和平伊洛欣嘅口述中頒布。和平伊洛欣表達佢嘅意願，希望所有與山頂燈塔同聖日耳曼相關嘅人，都學會點樣將大太陽圓盤置於太陽神經叢之上。佢話：『我但願你哋學會點樣放大嗰道光之圓盤嘅力量，使你哋唔會咁易受他人攻擊......當和平消失，一切都消失，乜都唔剩。唯有當你哋到達某一點，再次透過內在平衡嘅力量搵回你哋嘅平衡，和平嘅力量先開始流動，你哋先再次開始建造嗰啲奇妙嘅空中城堡——希望之城堡——而呢啲很可能會實現成為你所尋求嘅祝福，因為你持守咗和平。』",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 571,
+  "en": "Beloved Mighty I AM Presence, beloved Holy Christ Self and beloved Jesus the Christ: Blaze your dazzling Light of a thousand suns in, through and around my four lower bodies as a mighty guardian action of the Light of God that never fails to protect the peaceful outpicturing of God's plan through my every thought, word and deed.",
+  "yue": "親愛嘅大能我是臨在、親愛嘅神聖基督自我同親愛嘅耶穌基督：請將你哋千個太陽嘅耀眼之光，喺我四個較低身體之內、之中同周圍燃亮，作為上帝之光強大嘅守護作為，永不失效咁保護上帝計劃透過我每一思想、言語同行為所和平展現嘅景象。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 572,
+  "en": "Place your Great Sun Disc over my solar plexus as a mighty shield of armour that shall instantaneously deflect all discord whatsoever that may ever be directed against me or the Light for which I stand.",
+  "yue": "請將你哋嘅大太陽圓盤置於我嘅太陽神經叢之上，作為強大嘅鎧甲盾牌，即時偏轉一切可能指向我或我所代表嘅光嘅不和諧。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 573,
+  "en": "I call now in the name of my Mighty I AM Presence to the Elohim of Peace to release throughout my entire being and world the necessary action of the mighty flame of Cosmic Christ Peace that shall sustain in me the Christ consciousness at all times, so that I may never be found engaged in a release of misqualified energy to any part of life, whether it be fear, malice, mild dislike, mistrust, censure or disdain.",
+  "yue": "我此刻奉我大能我是臨在之名，呼請和平伊洛欣，向我嘅整個存有同世界釋放宇宙基督和平大能火焰嘅必要作為，使它時刻喺我裏面護持基督意識，使我永不致被發現對生命任何部分釋放錯用嘅能量——無論係恐懼、惡意、輕微嘅厭惡、不信任、責備定係輕蔑。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 574,
+  "en": "I call to beloved Saint Germain to seize all energy that I have ever released against my brethren and that has caused them any form of discomfort whatsoever. And in the name of my Mighty I AM Presence I command that that energy be removed from their worlds—cause, effect, record and memory —and transmuted by the violet flame into the purity and perfection that is the sacred-fire essence of God, that the earth and all elemental life might be cut free forever from human creation and given their eternal Victory in the Light!\t(continued)",
+  "yue": "我呼請親愛嘅聖日耳曼，奪取我以往曾針對弟兄釋放、並令佢哋產生任何形式不適嘅一切能量。並奉我大能我是臨在之名，我命令該能量從佢哋嘅世界中移除——因、果、紀錄同記憶——並由紫火焰轉化為上帝神聖火焰本質嘅純淨同完美，使地球同所有元素生命永遠從人類造作中解脫，並喺光中得著佢哋永恆嘅勝利！\t（待續）",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 575,
+  "en": "Use the Disc of Light mantra to amplify the power and memory of this decree as you go about your daily activity. Remember—visualization of the Great Sun Disc over the solar plexus is your great defense! See it as a large round shield of heavy armour reflecting the dazzling, blinding Light of the Great Central Sun in all directions, sealing you in the protection of the Elohim Peace and Aloha and the Great Central Sun Magnet.",
+  "yue": "當你進行日常活動時，運用光之圓盤咒語，以放大呢條法令嘅力量同記憶。切記——觀想大太陽圓盤置於太陽神經叢之上，就係你強大嘅防衛！觀想佢為一面巨大圓形重甲盾牌，將大中央太陽耀眼、令人目眩嘅光反射到四面八方，將你封印喺和平同阿洛哈伊洛欣以及大中央太陽磁石嘅保護之中。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 576,
+  "en": "Copyright © 1965, 1992 The Summit Lighthouse, Inc.",
+  "yue": "Copyright © 1965, 1992 The Summit Lighthouse, Inc.",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 577,
+  "en": "I accept this done right now with full Power! I AM this done right now with full Power! I AM, I AM, I AM God-Life expressing Perfection all ways at all times. This which I call forth for myself I call forth for every man, woman and child on this planet!",
+  "yue": "我以完全力量接受呢件事此刻成就！我是以完全力量令呢件事此刻成就！我是、我是、我是上帝生命，凡事每刻都顯現完美。我為自己所呼請嘅，亦為呢個行星上每一個男人、女人同小孩呼請！",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 578,
+  "en": "Beloved I AM! Beloved I AM! Beloved I AM!",
+  "yue": "親愛的我是！親愛的我是！親愛的我是！",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 579,
+  "en": "MANTRA: O disc of Light from heaven/s height, Descend with all your perfection!",
+  "yue": "咒語：啊，由天之高處而嚟嘅光之圓盤，帶同你一切完美降臨吧！",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 580,
+  "en": "Make my aura bright with freedom's Light",
+  "yue": "以自由之光使我嘅氣場明亮",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 581,
+  "en": "And the Masters^ love and protection!\t(9x)",
+  "yue": "並使大師嘅愛同保護降臨！\t（9次）",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 582,
+  "en": "0.02A\tPOUR OUT THE",
+  "yue": "0.02A\t傾注",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 583,
+  "en": "RADIANT GOLDEN OIL OF PEACE!\nby the Elohim of Peace",
+  "yue": "光輝燦爛嘅金色和平之油！\n和平伊洛欣",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 584,
+  "en": "The Elohim of Peace has asked us to use this prayer daily, visualizing a great fiery sun disc at the solar plexus,'the place of the sun,( the place where Cosmic Christ peace must be established in us, sealing the chakras below the heart and guarding the sacred fire in the four lower bodies.",
+  "yue": "和平伊洛欣囑我哋每日使用呢篇禱文，觀想太陽神經叢處有一個巨大嘅火太陽圓盤——『太陽之處』，即宇宙基督和平必須喺我哋裏面建立之處，封印心輪以下嘅各脈輪，並守護四個較低身體中嘅神聖火焰。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 585,
+  "en": "Beloved Mighty Presence of God, I AM in me, and beloved Elohim of Peace: from the zenith of the heavens pour out the radiant golden oil of peace unto the horizon of my world—to the 360 degrees of the circumference of my being that extends to the borders of time and eternity!",
+  "yue": "親愛嘅大能上帝臨在——我裏面嘅我是，同親愛嘅和平伊洛欣：從諸天之巔傾注光輝燦爛嘅金色和平之油，直至我世界嘅地平線——直至我存有周邊嘅 360 度，延伸至時間同永恆嘅邊界！",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 586,
+  "en": "Fill the circle of my world and the worlds of all children of the Light with such an effulgent Light and Love as is the manifest power of the Elohim of Peace that no dissonance or any other variant of peace can manifest where I AM—in the heart of Peace!",
+  "yue": "以和平伊洛欣顯現嘅力量，用如此光輝嘅光同愛，填滿我世界之圓同所有光的兒女嘅世界，使我所在之處——和平之心中——唔會顯現任何不和諧或任何其他變異嘅和平！",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 587,
+  "en": "MANTRA:\tBeloved Elohim of Peace:",
+  "yue": "咒語：\t親愛嘅和平伊洛欣：",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 588,
+  "en": "From the Zenith of the Heavens,",
+  "yue": "從諸天之巔，",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 589,
+  "en": "Pour Out the Radiant Golden Oil of Peace Unto the Horizon of My World! (9x)",
+  "yue": "傾注光輝燦爛嘅金色和平之油直至我世界嘅地平線！（9次）",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 590,
+  "en": "THE PATH OF THE ELOHIM OF PEACE 0.02B by the Elohim of Peace",
+  "yue": "和平伊洛欣之道 0.02B　和平伊洛欣",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 591,
+  "en": "Enough! I have had done with my human creation and I choose to enter the path of the Elohim of Peace! I choose to now receive the original endowment of peace that Elohim Peace gave upon the founding of this organization.",
+  "yue": "夠喇！我已了結我嘅人性造作，我選擇踏上和平伊洛欣之道！我選擇此刻領受和平伊洛欣喺本組織創立時所賜嘅原有和平稟賦。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 592,
+  "en": "I shall become that point of peace to which every angel ministering on earth shall have recourse. Yes, in my heart the flame of peace shall abide. Therefore I shall be unmoved. I shall not be moved by what does transpire anywhere outside the circle of my being or within it.",
+  "yue": "我將成為嗰個和平之點，地上每一個服事嘅天使都將前來依靠佢。係嘅，和平嘅火焰將留駐我心中。因此我必不動搖。我唔會因我存有之圓圈以外或之內任何地方所發生嘅事而動搖。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 593,
+  "en": "This day I have said: Enough is enough! I am the victim of my own wrong desiring. I am the victim of my abuse of my four lower bodies. I am the victim of my karma. And this day I say, I shall no longer be the victim of myself but I shall be the instrument of God!",
+  "yue": "今日我話：夠喇，真係夠喇！我係自己錯誤慾望嘅犧牲者。我係我濫用四個較低身體嘅犧牲者。我係我業力嘅犧牲者。而今日我話，我唔再係自己嘅犧牲者，我將成為上帝嘅工具！",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 594,
+  "en": "I shall walk out from this court of King Arthur and I shall keep my vow to keep my counsel, keep my peace, keep the sealing of my words and to control the flashing forth of dark thought or feeling and the revolving of negative spirals of the memory.",
+  "yue": "我將從亞瑟王嘅宮廷中走出，我必守我嘅誓言：守我嘅機密、守我嘅平安、守我言語嘅封印，並節制黑暗思想或感受嘅閃現，同記憶中負面螺旋嘅轉動。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 595,
+  "en": "I can do all of this, for I am the child of the heart of El Morya, my beloved. I can do all of this because my God is with me. I have a path, I have Maitreya, I have a Messenger who will love me and comfort me and help me and rebuke me and lead me.",
+  "yue": "我做得到呢一切，因為我係埃爾莫里亞——我親愛者——心中嘅孩子。我做得到呢一切，因為我嘅上帝與我同在。我有一條道，我有彌勒，我有一位使者，佢會愛我、安慰我、幫助我、責備我、並引導我。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 596,
+  "en": "Yes, I am in the best possible position that my karma allows me to be in. For I know there is no injustice anywhere in the universe and I am truly convinced that there is mercy beyond mercy that I have this opportunity this day to remake myself by the power of Elohim in the image and likeness of Almighty God, by the power of the Word with Brahman in the Beginning.",
+  "yue": "係嘅，我正處於我業力所容許我身處嘅最佳位置。因為我知宇宙中任何地方都冇唔公義，我亦確信有超越慈悲嘅慈悲，使我今日有機會，憑伊洛欣嘅力量、按全能上帝嘅形像同樣式重塑自己，憑太初與梵天同在之道嘅力量重塑自己。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 597,
+  "en": "Yes, I will work with Elohim of Peace. And I know that because God sent Elohim to endow this activity that this activity is sponsored from the Elohimic level and all the power of Elohim is upon me and the mighty chalice of the Resurrection Flame in the Heart of the Inner Retreat.",
+  "yue": "係嘅，我會與和平伊洛欣合作。我知，因為上帝差遣伊洛欣賜予呢份工作，呢份工作係由伊洛欣層面所護持，伊洛欣一切嘅力量都臨到我身上，以及內在靜修處心中復活火焰強大嘅聖杯。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 598,
+  "en": "Yes, I shall take the dispensations of Elohim, for they are power in the seven rays. They are the power of Alpha and Omega. And I shall remake myself that I might carry the spiral of the next thirty-three years of this activity until The Summit Lighthouse transcends the octaves here below as Above and its beams shed their powerful light into the depths of Death and Hell so that souls caught in those levels may follow the beam to the heart of their I AM Presence and receive the Archangels’ deliverance.",
+  "yue": "係嘅，我將領受伊洛欣嘅恩准，因為佢哋係七道光中嘅力量。佢哋係阿爾法同歐米伽嘅力量。我將重塑自己，使我能承載呢份工作接下來三十三年嘅螺旋，直到山頂燈塔超越下方嘅層界，如天上一樣，其光束將強大嘅光注入死亡同地獄嘅深處，使被困喺嗰啲層次嘅靈魂能沿著光束去到佢哋我是臨在嘅心，並領受大天使嘅拯救。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ },
+ {
+  "i": 599,
+  "en": "Yes, I will walk in the living flame of peace. I shall be a true pilgrim of peace. And I shall show the two-edged sword dividing the Real from the Unreal, binding the engines and elements of war.",
+  "yue": "係嘅，我將行喺和平嘅活火焰中。我將成為真正嘅和平朝聖者。我將顯明那把雙刃劍，將真實同非真實分開，束縛戰爭嘅引擎同元素。",
+  "cmn": "",
+  "vi": "",
+  "plain_yue": "",
+  "plain_cmn": ""
+ }
+]

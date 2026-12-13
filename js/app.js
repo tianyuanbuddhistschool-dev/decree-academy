@@ -1,4 +1,4 @@
-/* 神聖法令集 · 教導中心 · 前端邏輯 */
+/* 聖火令 · 教導中心 · 前端邏輯 */
 const LANGS = [
   {k:'yue', label:'粵', name:'繁體粵語'},
   {k:'cmn', label:'普', name:'普通話'},
@@ -26,7 +26,12 @@ const App = {
       .then(d => {
         this.data = d;
         document.getElementById('loader').classList.add('hide');
-        this.go('home');
+        // 支援 ?page=lessons / ?page=lesson&lesson=L3 / ?page=book / ?page=search
+        const params = new URLSearchParams(location.search);
+        const pg = params.get('page');
+        const lid = params.get('lesson');
+        if(pg){ this.go(pg, lid?{lesson:lid}:{}); }
+        else this.go('home');
       })
       .catch(e => {
         document.getElementById('loader').innerHTML =
@@ -75,12 +80,17 @@ const App = {
 
   render(){
     const m = document.getElementById('main');
-    if(this.page==='home') m.innerHTML = this.viewHome();
-    else if(this.page==='lessons') m.innerHTML = this.viewLessons();
-    else if(this.page==='lesson') m.innerHTML = this.viewLesson();
-    else if(this.page==='book') m.innerHTML = this.viewBook();
-    else if(this.page==='search') m.innerHTML = this.viewSearch();
-    this.applyStaticLang();
+    try{
+      if(this.page==='home') m.innerHTML = this.viewHome();
+      else if(this.page==='lessons') m.innerHTML = this.viewLessons();
+      else if(this.page==='lesson') m.innerHTML = this.viewLesson();
+      else if(this.page==='book') m.innerHTML = this.viewBook();
+      else if(this.page==='search') m.innerHTML = this.viewSearch();
+      this.applyStaticLang();
+    }catch(e){
+      m.innerHTML='<div style="padding:30px;color:#d8b25c;font-family:monospace;font-size:12px;line-height:1.7">⚠ RENDER ERR: '+e.message+'<br><pre style="white-space:pre-wrap;font-size:10px">'+(e.stack||'').split('\n').slice(0,5).join('\n')+'</pre></div>';
+      console.error(e);
+    }
   },
 
   // ---------- 首頁 ----------
@@ -94,13 +104,15 @@ const App = {
     };
     return `<div class="page">
       <div class="hero">
-        <div class="hero-symbol">✦</div>
-        <div class="hero-title">${({yue:'神聖法令集',cmn:'神圣法令集',en:'Sacred Decrees',vi:'Thánh Lệnh'})[this.lang]}</div>
+        <div class="hero-logo-wrap">
+          <img class="hero-logo" src="assets/logo-512.png" alt="聖火令">
+        </div>
+        <div class="hero-title t3d">${({yue:'聖火令',cmn:'圣火令',en:'Sacred Fire Decree',vi:'Thánh Hỏa Lệnh'})[this.lang]}</div>
         <div class="hero-sub">${({yue:'教導中心 · 連結高我',cmn:'教导中心 · 连结高我',en:'Teaching Center · Connect to Higher Self',vi:'Trung Tâm Giáo Huấn · Kết Nối Bản Ngã Cao Hơn'})[this.lang]}</div>
         <div class="hero-quote">${quotes[this.lang]}</div>
         <div class="stats">
-          <div class="stat"><span class="stat-num">5</span><span class="stat-label">${({yue:'核心課程',cmn:'核心课程',en:'Core Lessons',vi:'Bài Học Cốt Lõi'})[this.lang]}</span></div>
-          <div class="stat"><span class="stat-num">${this.data.length}</span><span class="stat-label">${({yue:'書中段落',cmn:'书中段落',en:'Passages',vi:'Đoạn'})[this.lang]}</span></div>
+          <div class="stat"><span class="stat-num">${LESSONS.length}</span><span class="stat-label">${({yue:'核心課程',cmn:'核心课程',en:'Core Lessons',vi:'Bài Học Cốt Lõi'})[this.lang]}</span></div>
+          <div class="stat"><span class="stat-num">${this.data.filter(r=>r[this.lang]&&r[this.lang].trim()).length}</span><span class="stat-label">${({yue:'書中段落',cmn:'书中段落',en:'Passages',vi:'Đoạn'})[this.lang]}</span></div>
           <div class="stat"><span class="stat-num">4</span><span class="stat-label">${({yue:'語言',cmn:'语言',en:'Languages',vi:'Ngôn Ngữ'})[this.lang]}</span></div>
         </div>
       </div>
@@ -124,7 +136,7 @@ const App = {
       </div>
 
       <div class="disclaimer">
-        ${({yue:'私人研讀用 · 原書版權歸 The Summit Lighthouse 所有 · 語音功能二期啟用',cmn:'私人研读用 · 原书版权归 The Summit Lighthouse 所有 · 语音功能二期启用',en:'For private study · Original copyright The Summit Lighthouse · Audio in phase 2',vi:'Để nghiên cứu cá nhân · Bản quyền gốc thuộc The Summit Lighthouse · Âm thanh ở giai đoạn 2'})[this.lang]}
+        ${({yue:'© 2026 WIN 神 · 聖火令 · 四語言教導中心',cmn:'© 2026 WIN 神 · 圣火令 · 四语言教导中心',en:'© 2026 WIN Shen · Sacred Fire Decree · Four-Language Teaching Center',vi:'© 2026 WIN Shen · Thánh Hỏa Lệnh · Trung Tâm Giáo Huấn Bốn Ngôn Ngữ'})[this.lang]}
       </div>
     </div>`;
   },
