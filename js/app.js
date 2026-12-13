@@ -210,7 +210,7 @@ const App = {
           <img class="hero-logo" src="assets/logo-512.png" alt="聖火令">
         </div>
         <div class="hero-title t3d">${({yue:'聖火令',cmn:'圣火令',en:'Sacred Fire Decree',vi:'Thánh Hỏa Lệnh'})[this.lang]}</div>
-        <div class="hero-sub">${({yue:'教導中心 · 連結高我',cmn:'教导中心 · 连结高我',en:'Teaching Center · Connect to Higher Self',vi:'Trung Tâm Giáo Huấn · Kết Nối Bản Ngã Cao Hơn'})[this.lang]}</div>
+        <div class="hero-sub">${({yue:'連結高我',cmn:'连结高我',en:'Connect to Higher Self',vi:'Kết Nối Bản Ngã Cao Hơn'})[this.lang]}</div>
         <div class="hero-quote">${quotes[this.lang]}</div>
         <div class="stats">
           <div class="stat"><span class="stat-num">${LESSONS.length}</span><span class="stat-label">${({yue:'核心課程',cmn:'核心课程',en:'Core Lessons',vi:'Bài Học Cốt Lõi'})[this.lang]}</span></div>
@@ -238,7 +238,7 @@ const App = {
       </div>
 
       <div class="disclaimer">
-        ${({yue:'© 2026 WIN 神 · 聖火令 · 四語言教導中心',cmn:'© 2026 WIN 神 · 圣火令 · 四语言教导中心',en:'© 2026 WIN Shen · Sacred Fire Decree · Four-Language Teaching Center',vi:'© 2026 WIN Shen · Thánh Hỏa Lệnh · Trung Tâm Giáo Huấn Bốn Ngôn Ngữ'})[this.lang]}
+        ${({yue:'© 2026 WIN 神 · 聖火令 · 四語言',cmn:'© 2026 WIN 神 · 圣火令 · 四语言',en:'© 2026 WIN Shen · Sacred Fire Decree · Four Languages',vi:'© 2026 WIN Shen · Thánh Hỏa Lệnh · Bốn Ngôn Ngữ'})[this.lang]}
       </div>
     </div>`;
   },
@@ -430,7 +430,7 @@ const App = {
         this._ms.metadata = new MediaMetadata({
           title: title || '聖火令',
           artist: artist || 'WIN 神',
-          album: '聖火令 · 教導中心',
+          album: '聖火令',
           artwork: [
             { src:'assets/icon-192.png', sizes:'192x192', type:'image/png' },
             { src:'assets/logo-512.png', sizes:'512x512', type:'image/png' }

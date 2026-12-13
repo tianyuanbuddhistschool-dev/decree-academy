@@ -12,6 +12,10 @@ PB_MAIN="decree-academy"
 PB_DEV="decree-academy-dev"
 PB_JK="jk-decree-academy"
 
+# 🔴 2026-12-13：npx 嘅 undici 被 npm install 污染壞咗，
+#    改用獨立安裝嘅 wrangler（唔會再受 project 內 npm install 影響）
+WRANGLER="C:/Users/cheun/Projects/_wrangler/node_modules/.bin/wrangler.cmd"
+
 get_token(){
   printf 'protocol=https\nhost=github.com\nusername=tianyuanbuddhistschool-dev\n\n' | git credential fill 2>/dev/null | grep '^password=' | cut -d= -f2-
 }
@@ -26,7 +30,11 @@ push_branch(){
 deploy_pages(){
   local proj="$1"; local br="$2"
   echo "[deploy] $proj ← branch $br"
-  npx wrangler pages deploy . --project-name="$proj" --branch="$br" --commit-dirty=true 2>&1 | tail -3
+  if [ -x "$WRANGLER" ]; then
+    "$WRANGLER" pages deploy . --project-name="$proj" --branch="$br" --commit-dirty=true 2>&1 | tail -3
+  else
+    npx wrangler pages deploy . --project-name="$proj" --branch="$br" --commit-dirty=true 2>&1 | tail -3
+  fi
 }
 
 case "$1" in
