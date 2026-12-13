@@ -21,6 +21,9 @@ const App = {
     this.renderLangSwitch();
     this.initVoice();
     VoiceEngine.init();
+    // 🔴 熄屏續播守衛：hidden 時唔停任何音源
+    this._initBackgroundPlayGuard();
+    this.setupMediaSession();
     fetch('data/decrees.json')
       .then(r => r.json())
       .then(d => {
@@ -32,12 +35,109 @@ const App = {
         const lid = params.get('lesson');
         if(pg){ this.go(pg, lid?{lesson:lid}:{}); }
         else this.go('home');
+        // 🔴 一登入即自動下載當前語言全部 MP3（令熄屏／離線都能背景播）
+        this.startPreload();
       })
       .catch(e => {
         document.getElementById('loader').innerHTML =
           '<div class="loader-mark">✦</div><div class="loader-text">載入失敗，請重新整理</div>';
         console.error(e);
       });
+  },
+
+  // ===== 音頻自動預載（一登入即下載當前語言全部 MP3）=====
+  preload: null,
+
+  startPreload(){
+    if(this.preload && this.preload.running) return;
+    const lang = this.lang;
+    const key = 'decree_preload_' + lang;
+    if(localStorage.getItem(key) === 'done'){
+      // 已完成過，只做後台靜默補漏
+      this._preloadRun(lang, true);
+      return;
+    }
+    this._preloadRun(lang, false);
+  },
+
+  _preloadRun(lang, silent){
+    const list = (this.data || [])
+      .filter(r => (r[lang]||'').trim().length >= 10)
+      .map(r => ({i:r.i, url:`audio/verses/${r.i}_${lang}.mp3`}));
+    if(!list.length) return;
+    this.preload = {running:true, lang, done:0, total:list.length, ok:0, fail:0, cancelled:false};
+    if(!silent) this._showPreloadBar();
+
+    const CONC = 6;
+    let idx = 0;
+    const next = () => {
+      if(this.preload.cancelled) return;
+      if(idx >= list.length){
+        this.preload.running = false;
+        const pct = this.preload.total ? this.preload.ok/this.preload.total : 0;
+        if(pct >= 0.98){
+          try{ localStorage.setItem('decree_preload_'+lang, 'done'); }catch(e){}
+        }
+        this._updatePreloadBar(true);
+        setTimeout(()=>this._hidePreloadBar(), 1200);
+        return;
+      }
+      const item = list[idx++];
+      // 直接 fetch 就夠 —— sw.js 嘅 cache-first 會自動存入 Cache Storage
+      fetch(item.url, {cache:'default'})
+        .then(res => {
+          if(res && (res.ok || res.type === 'opaque')) this.preload.ok++;
+          else this.preload.fail++;
+        })
+        .catch(()=>{ this.preload.fail++; })
+        .finally(()=>{
+          this.preload.done++;
+          if(this.preload.done % 10 === 0) this._updatePreloadBar(false);
+          next();
+        });
+    };
+    for(let k=0; k<CONC; k++) next();
+  },
+
+  cancelPreload(){
+    if(this.preload) this.preload.cancelled = true;
+    this._hidePreloadBar();
+  },
+
+  _showPreloadBar(){
+    if(document.getElementById('preloadBar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'preloadBar';
+    bar.className = 'preload-bar';
+    bar.innerHTML = `<div class="pb-head">
+        <span class="pb-title">⬇ 下載中 · 供熄屏背景播放</span>
+        <button class="pb-close" onclick="App.cancelPreload()">✕</button>
+      </div>
+      <div class="pb-track"><div class="pb-fill" id="pbFill"></div></div>
+      <div class="pb-num" id="pbNum">0 / 0</div>`;
+    document.body.appendChild(bar);
+  },
+
+  _updatePreloadBar(done){
+    const p = this.preload; if(!p) return;
+    const fill = document.getElementById('pbFill');
+    const num = document.getElementById('pbNum');
+    const pct = p.total ? Math.round(p.done/p.total*100) : 0;
+    if(fill) fill.style.width = pct + '%';
+    if(num){
+      num.textContent = done
+        ? `✓ 已完成 ${p.ok}/${p.total}（可熄屏背景播）`
+        : `${p.done} / ${p.total} · ${pct}%`;
+    }
+    if(done){
+      const bar = document.getElementById('preloadBar');
+      if(bar) bar.classList.add('done');
+    }
+  },
+
+  _hidePreloadBar(){
+    const bar = document.getElementById('preloadBar');
+    if(bar) bar.remove();
   },
 
   t(key){
@@ -67,6 +167,8 @@ const App = {
     this.bookShown = this.PAGE_SIZE;
     this.applyStaticLang();
     this.render();
+    // 切語言後自動預載該語言音頻（供熄屏背景播放）
+    this.startPreload();
   },
 
   go(page, opt){
@@ -342,6 +444,7 @@ const App = {
     const handlers = {
       play: ()=>{ this._resumeAny(); },
       pause: ()=>{ this._pauseAny(); },
+      stop: ()=>{ this.stopAudio(); this.stopVoice(); this._setPlaybackState('none'); },
       previoustrack: ()=>{ this.speakPrev ? this.speakPrev() : this._seek(-15); },
       nexttrack: ()=>{ this.speakNext ? this.speakNext() : this._seek(15); },
       seekbackward: (d)=>{ this._seek(-(d.seekOffset||15)); },
@@ -351,6 +454,45 @@ const App = {
     Object.keys(handlers).forEach(k=>{
       try{ this._ms.setActionHandler(k, handlers[k]); }catch(e){}
     });
+    this._msReady = true;
+  },
+
+  // 🔴 熄屏續播關鍵（DAVID.md 2026-11-07 修法）：
+  //   1) 喺用戶手勢內【同步】註冊，唔可以放喺 play().then() 入面
+  //   2) hidden 時【絕對唔可以 pause】，並加固 playbackState='playing'
+  _ensureMediaSession(){
+    if(!('mediaSession' in navigator)){
+      return;
+    }
+    if(!this._msReady || !this._ms) this.setupMediaSession();
+    // 每次手勢內都刷新一次 metadata，Android 先當佢係「可後台存活」嘅媒體會話
+    try{ if(this._msSetMeta) this._msSetMeta(this._nowPlayingTitle || '聖火令 · 教導', 'WIN 神'); }catch(e){}
+  },
+
+  _initBackgroundPlayGuard(){
+    if(this._bgGuardReady) return;
+    this._bgGuardReady = true;
+    document.addEventListener('visibilitychange', ()=>{
+      if(document.hidden){
+        // 熄屏／切走：唔暫停任何音源，並加固媒體會話狀態
+        try{
+          if(this.audioEl && !this.audioEl.paused){
+            navigator.mediaSession.playbackState = 'playing';
+          }
+          if(this.bgMusic && this.musicOn && this.bgMusic.paused){
+            this.bgMusic.play().catch(()=>{});
+          }
+        }catch(e){}
+      }else{
+        try{
+          if(this.audioEl && !this.audioEl.paused){
+            navigator.mediaSession.playbackState = 'playing';
+          }
+        }catch(e){}
+      }
+    });
+    // iOS：頁面被隱藏前亦要保持唔停
+    window.addEventListener('pagehide', ()=>{ /* 唔做任何 pause */ });
   },
 
   _setPlaybackState(state){
@@ -390,7 +532,7 @@ const App = {
     }
   },
 
-  // ===== 963Hz 神聖本源背景音樂 =====
+  // ===== 神聖本源背景音樂（原檔 963Hz，非純正弦）=====
   bgMusic: null,
   musicOn: false,
   toggleMusic(){
@@ -399,25 +541,25 @@ const App = {
       this.bgMusic.loop = true;
       this.bgMusic.preload = 'auto';
       this.bgMusic.setAttribute('playsinline','');
-      this.bgMusic.volume = 0.45;
+      this.bgMusic.volume = 0.72;   // 輝哥指定 0.72
     }
     if(this.musicOn){
       this.bgMusic.pause();
       this.musicOn = false;
       this.updateMusicBtn();
-      this.toast(({yue:'963Hz 已停',cmn:'963Hz 已停',en:'963Hz off',vi:'963Hz đã tắt'})[this.lang]);
+      this.toast(({yue:'神聖本源 · 已停',cmn:'神圣本源 · 已停',en:'Divine Source · off',vi:'Nguồn Thiêng · đã tắt'})[this.lang]);
     } else {
       // 如果法语音频在播，音乐作为背景（调低）
-      this.bgMusic.volume = (this.audioEl && !this.audioEl.paused) ? 0.18 : 0.45;
+      this.bgMusic.volume = (this.audioEl && !this.audioEl.paused) ? 0.30 : 0.72;
       this.bgMusic.play().then(()=>{
         this.musicOn = true;
         this.updateMusicBtn();
         // 若当前没有法语音频播放，Media Session 绑定音乐
         if(!this.audioEl || this.audioEl.paused){
-          if(this._msSetMeta) this._msSetMeta('963Hz · 神聖本源','WIN 神');
+          if(this._msSetMeta) this._msSetMeta('神聖本源','WIN 神');
           this._setPlaybackState('playing');
         }
-        this.toast(({yue:'♪ 963Hz 神聖本源 · 播放中',cmn:'♪ 963Hz 神圣本源 · 播放中',en:'♪ 963Hz Divine Source · playing',vi:'♪ 963Hz Nguồn Thiêng · đang phát'})[this.lang]);
+        this.toast(({yue:'♪ 神聖本源 · 播放中',cmn:'♪ 神圣本源 · 播放中',en:'♪ Divine Source · playing',vi:'♪ Nguồn Thiêng · đang phát'})[this.lang]);
       }).catch(()=>{
         this.toast(({yue:'音樂載入失敗',cmn:'音乐载入失败',en:'Music failed to load',vi:'Không tải được nhạc'})[this.lang]);
       });
@@ -449,14 +591,15 @@ const App = {
     a._fallbackLang = fallbackLang || this.lang;
     a._ref = ref;
     a._failed = false;
+    // 🔴 熄屏續播：喺 play() 之前【同步】註冊／刷新 MediaSession（DAVID.md 鐵則）
+    this._nowPlayingTitle = (ref!=null) ? `法令 #${ref}` : '聖火令 · 教導';
+    this._ensureMediaSession();
     a.src = path;
-    // 更新鎖屏顯示（背景播放關鍵）
     if(this._msSetMeta){
-      const title = (ref!=null) ? `法令 #${ref}` : '聖火令 · 教導';
-      this._msSetMeta(title, 'WIN 神');
+      this._msSetMeta(this._nowPlayingTitle, 'WIN 神');
     }
     // 若有背景音樂，降低音量（ducking）
-    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.18;
+    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.30;
     a.play().then(()=>{
       this.playing = true;
       this.showVoiceBar();
@@ -594,7 +737,8 @@ const App = {
 
   // 語音設定面板（聲音選擇 + 語速）
   showVoicePanel(){
-    if(!VoiceEngine.supported){ this.voiceSoon(); return; }
+    // 注意：真正播放用預生成 MP3（DAVID 男聲），唔靠瀏覽器 Web Speech，
+    // 所以即使裝置冇語音引擎，面板一樣可以開，唔會死循環。
     const code=VoiceEngine.langCodes[this.lang];
     const list=VoiceEngine.voicesFor(this.lang);
     const cur=VoiceEngine.voiceFor(this.lang);
@@ -604,13 +748,15 @@ const App = {
     overlay.onclick=(e)=>{ if(e.target===overlay) overlay.remove(); };
     overlay.innerHTML=`<div class="modal">
       <div class="modal-head">♪ ${({yue:'語音設定',cmn:'语音设置',en:'Voice Settings',vi:'Cài Đặt Giọng Đọc'})[this.lang]}</div>
-      <div class="modal-sub">${({yue:'語言',cmn:'语言',en:'Language',vi:'Ngôn ngữ'})[this.lang]}：${code} · ${({yue:'可用聲音',cmn:'可用声音',en:'voices available',vi:'giọng khả dụng'})[this.lang]}：${list.length}</div>
-      <div class="modal-section">${({yue:'聲音（男聲優先）',cmn:'声音（男声优先）',en:'Voice (male preferred)',vi:'Giọng (ưu tiên nam)'})[this.lang]}</div>
-      <div class="voice-list">
-        ${list.length?list.map(v=>`<button class="voice-item ${cur&&cur.name===v.name?'active':''}" onclick="App.chooseVoice('${(v.name||'').replace(/'/g,"\\'")}')">
-          <span class="vi-name">${v.name}</span>
-          <span class="vi-tag">${VoiceEngine.maleHints.test(v.name)&&!VoiceEngine.femaleHints.test(v.name)?'♂':''} ${v.lang}</span>
-        </button>`).join(''):`<div class="voice-empty">${({yue:'此裝置未安裝對應語言聲音',cmn:'此设备未安装对应语言声音',en:'No voice installed for this language',vi:'Chưa cài giọng cho ngôn ngữ này'})[this.lang]}</div>`}
+      <div class="modal-sub">${({yue:'語言',cmn:'语言',en:'Language',vi:'Ngôn ngữ'})[this.lang]}：${code}</div>
+      <div class="modal-section">${({yue:'朗讀聲線',cmn:'朗读声线',en:'Reading voice',vi:'Giọng đọc'})[this.lang]}</div>
+      <div class="voice-fixed">
+        <div class="vf-badge">DAVID</div>
+        <div class="vf-info">
+          <div class="vf-name">${({yue:'DAVID · 粵語男聲（沉穩）',cmn:'DAVID · 粤语男声（沉稳）',en:'DAVID · Cantonese male (deep)',vi:'DAVID · Nam tiếng Quảng Đông (trầm)'})[this.lang]}</div>
+          <div class="vf-desc">${({yue:'系統預先錄製，唔使用瀏覽器內建聲音',cmn:'系统预先录制，不使用浏览器内置声音',en:'Pre-recorded, not browser built-in voices',vi:'Đã thu sẵn, không dùng giọng trình duyệt'})[this.lang]}</div>
+        </div>
+        <div class="vf-check">✓</div>
       </div>
       <div class="modal-section">${({yue:'語速',cmn:'语速',en:'Speed',vi:'Tốc độ'})[this.lang]}：<b id="rateVal">${VoiceEngine.rate.toFixed(2)}×</b></div>
       <input type="range" min="0.6" max="1.3" step="0.02" value="${VoiceEngine.rate}" class="rate-slider" oninput="App.setRate(this.value)">
