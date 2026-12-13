@@ -309,8 +309,123 @@ const App = {
       document.querySelectorAll('.verse.speaking').forEach(el=>el.classList.remove('speaking')); };
     VoiceEngine.onReady = ()=>{ this.refreshVoiceControls(); };
     this.audioEl = new Audio();
+    this.audioEl.preload = 'auto';
+    this.audioEl.setAttribute('playsinline','');
     this.audioEl.addEventListener('ended', ()=>this._nextAudio());
     this.audioEl.addEventListener('error', ()=>this._audioFallback());
+    this.audioEl.addEventListener('timeupdate', ()=>this._syncPositionState());
+    this.audioEl.addEventListener('play', ()=>this._setPlaybackState('playing'));
+    this.audioEl.addEventListener('pause', ()=>this._setPlaybackState('paused'));
+    this.setupMediaSession();
+  },
+
+  // ===== 背景播放核心：Media Session API（鎖屏控制）=====
+  setupMediaSession(){
+    if(!('mediaSession' in navigator)) return;
+    this._ms = navigator.mediaSession;
+    const setMeta = (title, artist)=>{
+      try{
+        this._ms.metadata = new MediaMetadata({
+          title: title || '聖火令',
+          artist: artist || 'WIN 神',
+          album: '聖火令 · 教導中心',
+          artwork: [
+            { src:'assets/icon-192.png', sizes:'192x192', type:'image/png' },
+            { src:'assets/logo-512.png', sizes:'512x512', type:'image/png' }
+          ]
+        });
+      }catch(e){}
+    };
+    this._msSetMeta = setMeta;
+    setMeta('聖火令 · 教導', 'WIN 神');
+
+    const handlers = {
+      play: ()=>{ this._resumeAny(); },
+      pause: ()=>{ this._pauseAny(); },
+      previoustrack: ()=>{ this.speakPrev ? this.speakPrev() : this._seek(-15); },
+      nexttrack: ()=>{ this.speakNext ? this.speakNext() : this._seek(15); },
+      seekbackward: (d)=>{ this._seek(-(d.seekOffset||15)); },
+      seekforward: (d)=>{ this._seek(d.seekOffset||15); },
+      seekto: (d)=>{ this._seekTo(d.seekTime||0); }
+    };
+    Object.keys(handlers).forEach(k=>{
+      try{ this._ms.setActionHandler(k, handlers[k]); }catch(e){}
+    });
+  },
+
+  _setPlaybackState(state){
+    if(!this._ms) return;
+    try{ this._ms.playbackState = state; }catch(e){}
+  },
+
+  _syncPositionState(){
+    if(!this._ms || !this.audioEl || !isFinite(this.audioEl.duration) || this.audioEl.duration<=0) return;
+    try{
+      this._ms.setPositionState({
+        duration: this.audioEl.duration,
+        playbackRate: this.audioEl.playbackRate || 1,
+        position: Math.min(this.audioEl.currentTime, this.audioEl.duration)
+      });
+    }catch(e){}
+  },
+
+  _resumeAny(){
+    if(this.audioEl && this.audioEl.src && this.audioEl.paused){ this.audioEl.play().catch(()=>{}); }
+    else if(this.bgMusic && this.bgMusic.paused && this.musicOn){ this.bgMusic.play().catch(()=>{}); }
+  },
+  _pauseAny(){
+    if(this.audioEl && !this.audioEl.paused) this.audioEl.pause();
+    if(this.bgMusic && !this.bgMusic.paused) this.bgMusic.pause();
+  },
+  _seek(sec){
+    if(this.audioEl && isFinite(this.audioEl.duration)){
+      this.audioEl.currentTime = Math.max(0, Math.min(this.audioEl.duration, this.audioEl.currentTime + sec));
+      this._syncPositionState();
+    }
+  },
+  _seekTo(t){
+    if(this.audioEl && isFinite(this.audioEl.duration)){
+      this.audioEl.currentTime = Math.max(0, Math.min(this.audioEl.duration, t));
+      this._syncPositionState();
+    }
+  },
+
+  // ===== 963Hz 神聖本源背景音樂 =====
+  bgMusic: null,
+  musicOn: false,
+  toggleMusic(){
+    if(!this.bgMusic){
+      this.bgMusic = new Audio('audio/music_963.mp3');
+      this.bgMusic.loop = true;
+      this.bgMusic.preload = 'auto';
+      this.bgMusic.setAttribute('playsinline','');
+      this.bgMusic.volume = 0.45;
+    }
+    if(this.musicOn){
+      this.bgMusic.pause();
+      this.musicOn = false;
+      this.updateMusicBtn();
+      this.toast(({yue:'963Hz 已停',cmn:'963Hz 已停',en:'963Hz off',vi:'963Hz đã tắt'})[this.lang]);
+    } else {
+      // 如果法语音频在播，音乐作为背景（调低）
+      this.bgMusic.volume = (this.audioEl && !this.audioEl.paused) ? 0.18 : 0.45;
+      this.bgMusic.play().then(()=>{
+        this.musicOn = true;
+        this.updateMusicBtn();
+        // 若当前没有法语音频播放，Media Session 绑定音乐
+        if(!this.audioEl || this.audioEl.paused){
+          if(this._msSetMeta) this._msSetMeta('963Hz · 神聖本源','WIN 神');
+          this._setPlaybackState('playing');
+        }
+        this.toast(({yue:'♪ 963Hz 神聖本源 · 播放中',cmn:'♪ 963Hz 神圣本源 · 播放中',en:'♪ 963Hz Divine Source · playing',vi:'♪ 963Hz Nguồn Thiêng · đang phát'})[this.lang]);
+      }).catch(()=>{
+        this.toast(({yue:'音樂載入失敗',cmn:'音乐载入失败',en:'Music failed to load',vi:'Không tải được nhạc'})[this.lang]);
+      });
+    }
+  },
+  updateMusicBtn(){
+    const b=document.getElementById('musicFab');
+    if(b) b.classList.toggle('on', this.musicOn);
   },
 
   refreshVoiceControls(){
@@ -335,10 +450,18 @@ const App = {
     a._ref = ref;
     a._failed = false;
     a.src = path;
+    // 更新鎖屏顯示（背景播放關鍵）
+    if(this._msSetMeta){
+      const title = (ref!=null) ? `法令 #${ref}` : '聖火令 · 教導';
+      this._msSetMeta(title, 'WIN 神');
+    }
+    // 若有背景音樂，降低音量（ducking）
+    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.18;
     a.play().then(()=>{
       this.playing = true;
       this.showVoiceBar();
       this.updateVoiceBar();
+      this._setPlaybackState('playing');
       if(ref!=null){
         document.querySelectorAll('.verse.speaking').forEach(el=>el.classList.remove('speaking'));
         const el=document.getElementById('verse-'+ref);

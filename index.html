@@ -4,12 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0d0f0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="聖火令">
 <title>聖火令 · 教導中心</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -50,19 +54,23 @@
   </button>
 </nav>
 
-<!-- 懸浮語音按鈕（第二階段啟用） -->
+<!-- 懸浮語音按鈕 -->
 <button class="voice-fab" id="voiceFab" onclick="App.voiceSoon()" title="語音">
   <span>♪</span>
 </button>
 
+<!-- 963Hz 背景音樂按鈕 -->
+<button class="music-fab" id="musicFab" onclick="App.toggleMusic()" title="963Hz 神聖本源">
+  <span class="music-label">963</span>
+</button>
+
+<script src="data/lessons.js?v=4"></script>
+<script src="js/voice.js?v=2"></script>
+<script src="js/app.js?v=7"></script>
 <script>
-window.addEventListener('error',function(e){
-  var m=document.getElementById('main');
-  if(m&&!m.querySelector('.page')) m.innerHTML='<div style="padding:30px;color:#d8b25c;font-family:monospace;font-size:12px;line-height:1.7">⚠ '+e.message+'<br>'+e.filename+':'+e.lineno+'</div>';
-});
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
 </script>
-<script src="data/lessons.js?v=3"></script>
-<script src="js/voice.js?v=1"></script>
-<script src="js/app.js?v=5"></script>
 </body>
 </html>

@@ -216,3 +216,16 @@ main{max-width:860px;margin:0 auto;padding:22px 18px 40px}
 @media(prefers-reduced-motion:reduce){
   .hero-logo,.hero-title.t3d{animation:none}
 }
+
+/* 963Hz 背景音樂掣 */
+.music-fab{position:fixed;right:18px;bottom:132px;width:46px;height:46px;border-radius:50%;
+  background:var(--panel2);border:1px solid var(--gold-dim);color:var(--gold-dim);
+  font-size:11px;font-weight:600;z-index:90;display:flex;align-items:center;justify-content:center;
+  transition:.25s;letter-spacing:-.02em}
+.music-fab:hover{border-color:var(--gold);color:var(--gold)}
+.music-fab.on{background:linear-gradient(135deg,#8e5bd0,#d8b25c);color:#0b0d0b;border-color:var(--gold);
+  box-shadow:0 0 18px rgba(216,178,92,.65),0 0 32px rgba(142,91,208,.45)}
+.music-fab.on .music-label{animation:musicPulse 2s ease-in-out infinite}
+@keyframes musicPulse{0%,100%{opacity:1}50%{opacity:.55}}
+.music-label{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.music-fab.on .music-label{animation:none}}

@@ -12,3 +12,6 @@ _gen_yue.log
 _gen_cmn.log
 _gen_en.log
 _gen_vi.log
+package.json
+package-lock.json
+node_modules/
