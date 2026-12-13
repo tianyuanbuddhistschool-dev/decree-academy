@@ -154,10 +154,14 @@ const App = {
   },
 
   renderLangSwitch(){
-    const box = document.getElementById('langSwitch');
-    box.innerHTML = LANGS.map(l=>
+    const html = LANGS.map(l=>
       `<button class="lang-btn ${l.k===this.lang?'active':''}" onclick="App.setLang('${l.k}')" title="${l.name}">${l.label}</button>`
     ).join('');
+    // 同時渲染兩個位置：頂欄（細）+ 主頁（大、明顯）
+    ['langSwitch','homeLangs'].forEach(id=>{
+      const box = document.getElementById(id);
+      if(box) box.innerHTML = html;
+    });
   },
 
   setLang(k){
@@ -189,6 +193,7 @@ const App = {
       else if(this.page==='book') m.innerHTML = this.viewBook();
       else if(this.page==='search') m.innerHTML = this.viewSearch();
       this.applyStaticLang();
+      this.renderLangSwitch();
     }catch(e){
       m.innerHTML='<div style="padding:30px;color:#d8b25c;font-family:monospace;font-size:12px;line-height:1.7">⚠ RENDER ERR: '+e.message+'<br><pre style="white-space:pre-wrap;font-size:10px">'+(e.stack||'').split('\n').slice(0,5).join('\n')+'</pre></div>';
       console.error(e);
@@ -211,6 +216,7 @@ const App = {
         </div>
         <div class="hero-title t3d">${({yue:'聖火令',cmn:'圣火令',en:'Sacred Fire Decree',vi:'Thánh Hỏa Lệnh'})[this.lang]}</div>
         <div class="hero-sub">${({yue:'連結高我',cmn:'连结高我',en:'Connect to Higher Self',vi:'Kết Nối Bản Ngã Cao Hơn'})[this.lang]}</div>
+        <div class="home-langs" id="homeLangs"></div>
         <div class="hero-quote">${quotes[this.lang]}</div>
         <div class="stats">
           <div class="stat"><span class="stat-num">${LESSONS.length}</span><span class="stat-label">${({yue:'核心課程',cmn:'核心课程',en:'Core Lessons',vi:'Bài Học Cốt Lõi'})[this.lang]}</span></div>

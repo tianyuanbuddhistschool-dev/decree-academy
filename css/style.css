@@ -251,3 +251,17 @@ main{max-width:860px;margin:0 auto;padding:22px 18px 40px}
 .pb-fill{height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#8e5bd0,#d8b25c);transition:width .3s}
 .preload-bar.done .pb-fill{background:var(--green)}
 .pb-num{font-size:10px;color:var(--ink-dim);margin-top:4px;letter-spacing:.03em}
+
+/* 主頁語言選擇（輝哥 2026-12-13：要明顯，唔可以隱秘） */
+.home-langs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px auto 24px;max-width:560px}
+.home-langs .lang-btn{padding:10px 18px;border-radius:10px;border:1px solid var(--gold-dim);
+  font-size:14px;font-weight:600;color:var(--gold);background:var(--panel);min-width:64px;
+  letter-spacing:.06em;transition:.2s;white-space:nowrap}
+.home-langs .lang-btn:hover{border-color:var(--gold);background:rgba(216,178,92,.10)}
+.home-langs .lang-btn.active{background:var(--gold);color:#1a1508;border-color:var(--gold);
+  box-shadow:0 0 16px rgba(216,178,92,.5);font-weight:700}
+.home-langs .lang-btn.active::before{content:"✓ ";font-size:12px}
+@media(max-width:420px){
+  .home-langs{gap:6px}
+  .home-langs .lang-btn{padding:9px 12px;font-size:13px;min-width:56px}
+}
