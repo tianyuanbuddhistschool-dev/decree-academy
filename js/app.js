@@ -541,7 +541,7 @@ const App = {
       this.bgMusic.loop = true;
       this.bgMusic.preload = 'auto';
       this.bgMusic.setAttribute('playsinline','');
-      this.bgMusic.volume = 0.72;   // 輝哥指定 0.72
+      this.bgMusic.volume = 0.95;   // 2026-12-13 輝哥指示「加大三度」：0.72 -> 0.95
     }
     if(this.musicOn){
       this.bgMusic.pause();
@@ -550,7 +550,7 @@ const App = {
       this.toast(({yue:'神聖本源 · 已停',cmn:'神圣本源 · 已停',en:'Divine Source · off',vi:'Nguồn Thiêng · đã tắt'})[this.lang]);
     } else {
       // 如果法语音频在播，音乐作为背景（调低）
-      this.bgMusic.volume = (this.audioEl && !this.audioEl.paused) ? 0.30 : 0.72;
+      this.bgMusic.volume = (this.audioEl && !this.audioEl.paused) ? 0.45 : 0.95;
       this.bgMusic.play().then(()=>{
         this.musicOn = true;
         this.updateMusicBtn();
@@ -599,7 +599,7 @@ const App = {
       this._msSetMeta(this._nowPlayingTitle, 'WIN 神');
     }
     // 若有背景音樂，降低音量（ducking）
-    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.30;
+    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.45;
     a.play().then(()=>{
       this.playing = true;
       this.showVoiceBar();
