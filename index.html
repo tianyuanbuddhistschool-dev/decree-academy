@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f0d">
+<title>神聖法令集 · 教導中心</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 載入畫面 -->
+<div id="loader" class="loader">
+  <div class="loader-mark">✦</div>
+  <div class="loader-text" data-yue="準備神聖法令集…" data-cmn="准备神圣法令集…" data-en="Preparing the Sacred Decrees…" data-vi="Đang chuẩn bị Thánh Lệnh…">準備神聖法令集…</div>
+</div>
+
+<!-- 頂部 -->
+<header class="topbar">
+  <div class="brand" onclick="App.go('home')">
+    <span class="brand-mark">✦</span>
+    <span class="brand-text">
+      <span class="brand-title" data-yue="神聖法令集" data-cmn="神圣法令集" data-en="Sacred Decrees" data-vi="Thánh Lệnh">神聖法令集</span>
+      <span class="brand-sub" data-yue="教導中心 · 連結高我" data-cmn="教导中心 · 连结高我" data-en="Teaching Center · Connect to Higher Self" data-vi="Trung Tâm Giáo Huấn · Kết Nối Bản Ngã Cao Hơn">教導中心 · 連結高我</span>
+    </span>
+  </div>
+  <div class="lang-switch" id="langSwitch"></div>
+</header>
+
+<!-- 主內容 -->
+<main id="main"></main>
+
+<!-- 底部導航 -->
+<nav class="bottomnav" id="bottomnav">
+  <button class="navitem" data-nav="home" onclick="App.go('home')">
+    <span class="navicon">◈</span><span class="navlabel" data-yue="入門" data-cmn="入门" data-en="Home" data-vi="Trang Chủ">入門</span>
+  </button>
+  <button class="navitem" data-nav="lessons" onclick="App.go('lessons')">
+    <span class="navicon">✦</span><span class="navlabel" data-yue="課程" data-cmn="课程" data-en="Lessons" data-vi="Bài Học">課程</span>
+  </button>
+  <button class="navitem" data-nav="book" onclick="App.go('book')">
+    <span class="navicon">▤</span><span class="navlabel" data-yue="全書" data-cmn="全书" data-en="The Book" data-vi="Sách">全書</span>
+  </button>
+  <button class="navitem" data-nav="search" onclick="App.go('search')">
+    <span class="navicon">⌕</span><span class="navlabel" data-yue="搜尋" data-cmn="搜索" data-en="Search" data-vi="Tìm">搜尋</span>
+  </button>
+</nav>
+
+<!-- 懸浮語音按鈕（第二階段啟用） -->
+<button class="voice-fab" id="voiceFab" onclick="App.voiceSoon()" title="語音">
+  <span>♪</span>
+</button>
+
+<script src="data/lessons.js?v=3"></script>
+<script src="js/voice.js?v=1"></script>
+<script src="js/app.js?v=5"></script>
+</body>
+</html>
