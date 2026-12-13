@@ -618,15 +618,11 @@ const App = {
     if(!a || a._failed) return;
     a._failed = true;
     this.playing = false;
-    // 🔴 DAVID 鐵則：後備都必須男聲。冇男聲就寧願提示，唔可以出女聲。
-    const male = VoiceEngine.supported ? VoiceEngine.voiceFor(a._fallbackLang) : null;
-    if(male && a._fallbackText){
-      VoiceEngine.speak(a._fallbackText, a._fallbackLang);
-      this.showVoiceBar();
-    } else {
-      this.toast(({yue:'此段暫無語音（可先切換語言再試）',cmn:'此段暂无语音（可先切换语言再试）',en:'No audio for this passage yet',vi:'Chưa có âm thanh cho đoạn này'})[this.lang]);
-      this.hideVoiceBar();
-    }
+    // 🔴 2026-12-13 輝哥嚴令：絕對唔可以再出女聲。
+    //    全部音頻都用預生成 DAVID MP3，任何情況都唔轉去瀏覽器 Web Speech
+    //    （手機第一把聲往往係女聲，就係之前女聲嘅真兇）。
+    this.toast(({yue:'此段語音載入失敗，請重新整理再試',cmn:'此段语音加载失败，请重新整理再试',en:'Audio failed to load — please refresh',vi:'Tải âm thanh thất bại — vui lòng tải lại'})[this.lang]);
+    this.hideVoiceBar();
   },
 
   stopAudio(){
@@ -759,10 +755,7 @@ const App = {
         </div>
         <div class="vf-check">✓</div>
       </div>
-      <div class="modal-section">${({yue:'語速',cmn:'语速',en:'Speed',vi:'Tốc độ'})[this.lang]}：<b id="rateVal">${VoiceEngine.rate.toFixed(2)}×</b></div>
-      <input type="range" min="0.6" max="1.3" step="0.02" value="${VoiceEngine.rate}" class="rate-slider" oninput="App.setRate(this.value)">
       <div class="modal-actions">
-        <button class="modal-btn" onclick="App.testVoice()">♪ ${({yue:'試聽',cmn:'试听',en:'Test',vi:'Nghe thử'})[this.lang]}</button>
         <button class="modal-btn primary" onclick="document.getElementById('voiceModal').remove()">${({yue:'完成',cmn:'完成',en:'Done',vi:'Xong'})[this.lang]}</button>
       </div>
     </div>`;
