@@ -525,7 +525,7 @@ const App = {
     if(this.audioEl && !this.audioEl.paused) this.audioEl.pause();
     // 🔴 2026-12-13 輝哥嚴令：神聖本源音樂係「長期播放」，
     //    任何情況都唔准因語音暫停而停音樂 —— 只可以降音量（ducking）。
-    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.95;
+    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.72;
   },
   _seek(sec){
     if(this.audioEl && isFinite(this.audioEl.duration)){
@@ -549,7 +549,7 @@ const App = {
       this.bgMusic.loop = true;
       this.bgMusic.preload = 'auto';
       this.bgMusic.setAttribute('playsinline','');
-      this.bgMusic.volume = 0.95;   // 2026-12-13 輝哥指示「加大三度」：0.72 -> 0.95
+      this.bgMusic.volume = 0.72;   // 2026-12-13：音頻檔已加大 3dB，播放器維持 0.72（輝哥拍板）
     }
     if(this.musicOn){
       this.bgMusic.pause();
@@ -558,7 +558,7 @@ const App = {
       this.toast(({yue:'神聖本源 · 已停',cmn:'神圣本源 · 已停',en:'Divine Source · off',vi:'Nguồn Thiêng · đã tắt'})[this.lang]);
     } else {
       // 如果法语音频在播，音乐作为背景（调低）
-      this.bgMusic.volume = 0.95;
+      this.bgMusic.volume = 0.72;
       this.bgMusic.play().then(()=>{
         this.musicOn = true;
         this.updateMusicBtn();
@@ -607,7 +607,7 @@ const App = {
       this._msSetMeta(this._nowPlayingTitle, 'WIN 神');
     }
     // 若有背景音樂，降低音量（ducking）
-    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.95;
+    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.72;
     a.play().then(()=>{
       this.playing = true;
       this.showVoiceBar();
@@ -647,7 +647,7 @@ const App = {
     } else {
       this.playing=false; this.speakIndex=-1; this.updateVoiceBar(); this.hideVoiceBar();
       // 🔴 2026-12-13 輝哥：語音播完，背景音樂回復正常音量（唔停、唔走）
-      if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.95;
+      if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.72;
     }
   },
 
@@ -710,7 +710,7 @@ const App = {
     this.hideVoiceBar();
     document.querySelectorAll('.verse.speaking').forEach(el=>el.classList.remove('speaking'));
     // 🔴 2026-12-13 輝哥：停語音之後，背景音樂回復正常音量（音樂唔准停）
-    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.95;
+    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.72;
   },
 
   showVoiceBar(){
