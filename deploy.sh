@@ -30,7 +30,7 @@ push_branch(){
 deploy_pages(){
   local proj="$1"; local br="$2"
   echo "[deploy] $proj ← branch $br"
-  if [ -x "$WRANGLER" ]; then
+  if [ -f "$WRANGLER" ]; then
     "$WRANGLER" pages deploy . --project-name="$proj" --branch="$br" --commit-dirty=true 2>&1 | tail -3
   else
     npx wrangler pages deploy . --project-name="$proj" --branch="$br" --commit-dirty=true 2>&1 | tail -3
@@ -40,6 +40,7 @@ deploy_pages(){
 case "$1" in
   dev)
     git add -A && git commit -m "更新 $(date +%Y-%m-%d\ %H:%M)" || true
+    git branch -f dev HEAD
     push_branch dev
     deploy_pages "$PB_DEV" dev
     echo "✅ 更新版已部署：https://$PB_DEV.pages.dev/  （測試OK後執行 ./deploy.sh promote）"
