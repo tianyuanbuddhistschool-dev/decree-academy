@@ -523,7 +523,9 @@ const App = {
   },
   _pauseAny(){
     if(this.audioEl && !this.audioEl.paused) this.audioEl.pause();
-    if(this.bgMusic && !this.bgMusic.paused) this.bgMusic.pause();
+    // 🔴 2026-12-13 輝哥嚴令：神聖本源音樂係「長期播放」，
+    //    任何情況都唔准因語音暫停而停音樂 —— 只可以降音量（ducking）。
+    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.45;
   },
   _seek(sec){
     if(this.audioEl && isFinite(this.audioEl.duration)){
@@ -644,6 +646,8 @@ const App = {
       this.playAudio(nx.path, nx.text, nx.lang, nx.ref);
     } else {
       this.playing=false; this.speakIndex=-1; this.updateVoiceBar(); this.hideVoiceBar();
+      // 🔴 2026-12-13 輝哥：語音播完，背景音樂回復正常音量（唔停、唔走）
+      if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.95;
     }
   },
 
@@ -705,6 +709,8 @@ const App = {
     this.speakIndex=-1;
     this.hideVoiceBar();
     document.querySelectorAll('.verse.speaking').forEach(el=>el.classList.remove('speaking'));
+    // 🔴 2026-12-13 輝哥：停語音之後，背景音樂回復正常音量（音樂唔准停）
+    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.95;
   },
 
   showVoiceBar(){
