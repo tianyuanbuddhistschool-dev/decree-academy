@@ -15,7 +15,11 @@
   --radius:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7;font-size:15px}
+html,body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7;font-size:15px;
+  /* 🔴 2026-12-13 輝哥要求：裝咗喺桌面（PWA）要似原生 App，手指向下拉唔准刷新。
+     真相：下拉刷新係瀏覽器原生 pull-to-refresh，唔係 JS → 用 CSS 禁。 */
+  overscroll-behavior:none;overscroll-behavior-y:none;
+  -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 body{padding-top:60px;padding-bottom:72px;min-height:100vh}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
