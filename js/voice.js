@@ -59,9 +59,10 @@ const VoiceEngine = {
   // 從清單揀男聲
   pickMale(list){
     if(!list.length) return null;
+    // 🔴 DAVID 鐵則：只准男聲。舊版最後有 `|| list[0]`，手機會揀到女聲 —— 已移除。
     return list.find(v=>this.maleHints.test(v.name) && !this.femaleHints.test(v.name))
         || list.find(v=>this.maleHints.test(v.name))
-        || list[0];
+        || null;
   },
 
   // 為語言選聲音（用戶手選 > 男聲 > 第一個）

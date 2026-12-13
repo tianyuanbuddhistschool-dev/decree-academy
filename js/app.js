@@ -618,8 +618,9 @@ const App = {
     if(!a || a._failed) return;
     a._failed = true;
     this.playing = false;
-    // 用瀏覽器 TTS 讀 fallbackText
-    if(VoiceEngine.supported && a._fallbackText){
+    // 🔴 DAVID 鐵則：後備都必須男聲。冇男聲就寧願提示，唔可以出女聲。
+    const male = VoiceEngine.supported ? VoiceEngine.voiceFor(a._fallbackLang) : null;
+    if(male && a._fallbackText){
       VoiceEngine.speak(a._fallbackText, a._fallbackLang);
       this.showVoiceBar();
     } else {
