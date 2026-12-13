@@ -545,7 +545,7 @@ const App = {
   musicOn: false,
   toggleMusic(){
     if(!this.bgMusic){
-      this.bgMusic = new Audio('audio/music_963.mp3?v=20261213-bgm3');  // 2026-12-13 再+3dB，加戳防舊 cache
+      this.bgMusic = new Audio('audio/music_963.mp3?v=20261213-bgm5');  // 2026-12-13 再+5dB（-27.7→-22.7），加戳防舊 cache
       this.bgMusic.loop = true;
       this.bgMusic.preload = 'auto';
       this.bgMusic.setAttribute('playsinline','');
