@@ -1,5 +1,5 @@
 /* 聖火令 · Service Worker（PWA + 背景播放支援） */
-const CACHE = 'sheng-huoling-v15';
+const CACHE = 'sheng-huoling-v16';
 const CORE = [
   './',
   './index.html',

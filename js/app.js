@@ -525,7 +525,7 @@ const App = {
     if(this.audioEl && !this.audioEl.paused) this.audioEl.pause();
     // 🔴 2026-12-13 輝哥嚴令：神聖本源音樂係「長期播放」，
     //    任何情況都唔准因語音暫停而停音樂 —— 只可以降音量（ducking）。
-    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.72;
+    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.5;
   },
   _seek(sec){
     if(this.audioEl && isFinite(this.audioEl.duration)){
@@ -545,11 +545,11 @@ const App = {
   musicOn: false,
   toggleMusic(){
     if(!this.bgMusic){
-      this.bgMusic = new Audio('audio/music_963.mp3?v=20261213-bgm5');  // 2026-12-13 再+5dB（-27.7→-22.7），加戳防舊 cache
+      this.bgMusic = new Audio('audio/music_963.mp3?v=20261213-bgm6');  // 2026-12-13 換零重編碼原檔 5aa7390b，固定 0.5
       this.bgMusic.loop = true;
       this.bgMusic.preload = 'auto';
       this.bgMusic.setAttribute('playsinline','');
-      this.bgMusic.volume = 0.72;   // 2026-12-13：音頻檔已加大 3dB，播放器維持 0.72（輝哥拍板）
+      this.bgMusic.volume = 0.5;   // 2026-12-13：換回零重編碼原檔（5aa7390b），固定 0.5
     }
     if(this.musicOn){
       this.bgMusic.pause();
@@ -558,7 +558,7 @@ const App = {
       this.toast(({yue:'神聖本源 · 已停',cmn:'神圣本源 · 已停',en:'Divine Source · off',vi:'Nguồn Thiêng · đã tắt'})[this.lang]);
     } else {
       // 如果法语音频在播，音乐作为背景（调低）
-      this.bgMusic.volume = 0.72;
+      this.bgMusic.volume = 0.5;
       this.bgMusic.play().then(()=>{
         this.musicOn = true;
         this.updateMusicBtn();
@@ -607,7 +607,7 @@ const App = {
       this._msSetMeta(this._nowPlayingTitle, 'WIN 神');
     }
     // 若有背景音樂，降低音量（ducking）
-    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.72;
+    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.5;
     a.play().then(()=>{
       this.playing = true;
       this.showVoiceBar();
@@ -647,7 +647,7 @@ const App = {
     } else {
       this.playing=false; this.speakIndex=-1; this.updateVoiceBar(); this.hideVoiceBar();
       // 🔴 2026-12-13 輝哥：語音播完，背景音樂回復正常音量（唔停、唔走）
-      if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.72;
+      if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.5;
     }
   },
 
@@ -710,7 +710,7 @@ const App = {
     this.hideVoiceBar();
     document.querySelectorAll('.verse.speaking').forEach(el=>el.classList.remove('speaking'));
     // 🔴 2026-12-13 輝哥：停語音之後，背景音樂回復正常音量（音樂唔准停）
-    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.72;
+    if(this.bgMusic && this.musicOn) this.bgMusic.volume = 0.5;
   },
 
   showVoiceBar(){
