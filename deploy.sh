@@ -14,7 +14,7 @@ PB_JK="jk-decree-academy"
 
 # 🔴 2026-12-13：npx 嘅 undici 被 npm install 污染壞咗，
 #    改用獨立安裝嘅 wrangler（唔會再受 project 內 npm install 影響）
-WRANGLER="C:/Users/cheun/Projects/_wrangler/node_modules/.bin/wrangler.cmd"
+WRANGLER="C:/Users/cheun/Projects/_wrangler/node_modules/.bin/cf-wrangler.cmd"
 
 get_token(){
   printf 'protocol=https\nhost=github.com\nusername=tianyuanbuddhistschool-dev\n\n' | git credential fill 2>/dev/null | grep '^password=' | cut -d= -f2-
