@@ -269,3 +269,14 @@ main{max-width:860px;margin:0 auto;padding:22px 18px 40px}
   .home-langs{gap:6px}
   .home-langs .lang-btn{padding:9px 12px;font-size:13px;min-width:56px}
 }
+
+/* 🔴 神聖法令原文 — 神聖、唔可以改、第一時間顯示（2026-12-13 輝哥鐵則） */
+.verse-original{font-size:16px;line-height:1.95;color:#f2d488;white-space:pre-wrap;
+  font-weight:500;letter-spacing:.01em;
+  text-shadow:0 1px 0 rgba(201,154,63,.35),0 0 14px rgba(216,178,92,.18)}
+.verse-original.missing{color:var(--ink-dim);font-style:italic;font-size:13px}
+.verse-trans{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-soft)}
+.verse-trans-label{font-size:10px;color:var(--gold-dim);letter-spacing:.12em;margin-bottom:5px}
+.verse-trans-text{font-size:14px;line-height:1.8;color:var(--ink)}
+.plain-toggle{margin-left:auto}
+.plain-toggle.active{border-color:var(--green);color:var(--green)}

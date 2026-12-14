@@ -1,0 +1,16 @@
+  verseHTML(v){
+    const text = v[this.lang] || v.yue;
+    const plainKey = this.lang==='cmn'?'plain_cmn':'plain_yue';
+    let plain = v[plainKey]||'';
+    if(this.lang==='en'||this.lang==='vi') plain = v.plain_yue||'';
+    const plainLabel = ({yue:'白話解釋',cmn:'白话解释',en:'Plain explanation (Cantonese)',vi:'Giải thích dễ hiểu'})[this.lang];
+    return `<div class="verse" id="verse-${v.i}">
+      <div class="verse-id"><span>#${v.i}</span><span>${({yue:'原文對照',cmn:'原文对照',en:'Original text',vi:'Bản gốc'})[this.lang]}</span></div>
+      <div class="verse-text">${this.esc(text)}</div>
+      ${plain && plain!=='—' ? `<div class="verse-plain"><div class="verse-plain-label">✦ ${plainLabel}</div><div class="verse-plain-text">${this.esc(plain)}</div></div>`:''}
+      <div class="verse-actions">
+        <button class="mini-btn" onclick="App.speak(${v.i})">♪ ${({yue:'聽',cmn:'听',en:'Listen',vi:'Nghe'})[this.lang]}</button>
+        <button class="mini-btn" onclick="App.copy(${v.i})">⧉ ${({yue:'複製',cmn:'复制',en:'Copy',vi:'Chép'})[this.lang]}</button>
+      </div>
+    </div>`;
+  },
