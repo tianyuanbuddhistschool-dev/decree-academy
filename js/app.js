@@ -301,22 +301,117 @@ const App = {
     </div>`;
   },
 
-  // ---------- 全書 ----------
-  viewBook(){
-    if(!this.bookFiltered.length){
-      this.bookFiltered = this.data.filter(r=>r[this.lang]&&r[this.lang].trim());
+  // ---------- 全書（2026-12-14 全新重做：預先組合成 entry，再一次渲染） ----------
+  // 書嘅結構：短標題段 + 緊接嘅長正文段。呢度一次過組合成一張卡，
+  // 唔喺渲染時逐段判斷，避免之前 cache/skip/merge 三層補丁出錯。
+  PAGE_SIZE: 30,
+
+  _isCatalogLine(t){
+    return /\t|第\s*\d+\s*頁|page\s*\d+|^\d+\.\d+|^\d+$|目錄|目次|contents/i.test(t||'');
+  },
+
+  // 輸入：段落陣列 → 輸出：[{ id, bodyId, title, body }]
+  // 規則固定、确定、可測試；唔Modify原始數據。
+  buildEntries(list){
+    const rows = Array.isArray(list) ? list : [];
+    const byId = {};
+    rows.forEach(r=>{ byId[r.i]=r; });
+    const used = {};
+    const out = [];
+    for(const r of rows){
+      if(used[r.i]) continue;
+      const t=(r.yue||'').trim();
+      const canBeTitle = t.length>=2 && t.length<15 && !this._isCatalogLine(t)
+                         && [2842,2917,2937,2970].indexOf(r.i)<0;
+      let bodyRow = r;
+      if(canBeTitle){
+        const nxt = byId[r.i+1];
+        if(nxt && !used[nxt.i]){
+          const langsOk = ['yue','cmn','en','vi'].every(lg=>{
+            const a=(r[lg]||'').trim(), b=(nxt[lg]||'').trim();
+            return a.length>0 && a.length<60 && b.length>=40;
+          });
+          if(langsOk && (nxt.yue||'').trim().length>=40) bodyRow = nxt;
+        }
+      }
+      out.push({
+        id: r.i,
+        bodyId: bodyRow.i,
+        title: bodyRow.i!==r.i ? t : '',
+        body: bodyRow
+      });
+      used[r.i]=1;
+      if(bodyRow.i!==r.i) used[bodyRow.i]=1;
+    }
+    return out;
+  },
+
+  bookRows(){
+    if(!this.bookFiltered || !this.bookFiltered.length){
+      this.bookFiltered = (this.data||[]).filter(r=>{
+        const t=(r[this.lang]||'').trim();
+        return t.length>0;
+      });
       this.bookShown = this.PAGE_SIZE;
     }
-    const shown = this.bookFiltered.slice(0,this.bookShown);
-    const countLine = `${({yue:'找到',cmn:'找到',en:'Found',vi:'Tìm được'})[this.lang]} ${this.bookFiltered.length} ${({yue:'段',cmn:'段',en:'passages',vi:'đoạn'})[this.lang]}`;
+    return this.bookFiltered;
+  },
+
+  renderBook(){
+    const box=document.getElementById('verseList');
+    if(!box) return;
+    this.bookRows();
+    const entries=this.buildEntries(this.bookFiltered);
+    const shown=entries.slice(0,this.bookShown||this.PAGE_SIZE);
+    box.innerHTML=shown.map(e=>this.entryHTML(e)).join('');
+  },
+
+  entryHTML(e){
+    const v=e.body;
+    const text=(v[this.lang]||v.yue||'').trim();
+    const pk=this.lang==='cmn'?'plain_cmn':'plain_yue';
+    let plain=(v[pk]||'').trim();
+    if(this.lang==='en'||this.lang==='vi') plain=(v.plain_yue||'').trim();
+    const hasPlain=plain && plain!=='—';
+    const label=({yue:'繁體粵語 · 法令正文',cmn:'普通話 · 法令正文',en:'Sacred Decree · Text',vi:'Thánh Lệnh · Bản gốc'})[this.lang];
+    const key=e.id;
+    return `<div class="verse" id="verse-${e.id}">
+      <div class="verse-id"><span>#${e.id}${e.bodyId!==e.id?'+'+e.bodyId:''}</span><span>${label}</span></div>
+      ${e.title?`<div class="verse-title-gold">${this.esc(e.title)}</div>`:''}
+      ${text?`<div class="verse-original${e.title?' with-title':''}">${this.esc(text)}</div>`:`<div class="verse-original missing">（此段暫無內容）</div>`}
+      <div class="verse-actions">
+        <button class="mini-btn" onclick="App.speak(${e.bodyId})">♪ ${({yue:'聽粵語',cmn:'听普通话',en:'Listen (EN)',vi:'Nghe (VI)'})[this.lang]}</button>
+        <button class="mini-btn" onclick="App.copy(${e.bodyId})">⧉ ${({yue:'複製',cmn:'复制',en:'Copy',vi:'Chép'})[this.lang]}</button>
+        ${hasPlain?`<button class="mini-btn plain-toggle" id="pt-${key}" onclick="App.togglePlain(${key})">▸ ${({yue:'睇白話解釋',cmn:'看白话解释',en:'Show plain explanation',vi:'Xem giải thích'})[this.lang]}</button>`:''}
+      </div>
+      ${hasPlain?`<div class="verse-plain" id="plain-${key}" style="display:none"><div class="verse-plain-label">✦ ${({yue:'白話解釋（助力 · 唔明先睇）',cmn:'白话解释（助力 · 不明才看）',en:'Plain explanation (read only if needed)',vi:'Giải thích (chỉ đọc khi cần)'})[this.lang]}</div><div class="verse-plain-text">${this.esc(plain)}</div></div>`:''}
+    </div>`;
+  },
+
+  togglePlain(i){
+    const box=document.getElementById('plain-'+i);
+    const btn=document.getElementById('pt-'+i);
+    if(!box) return;
+    const open=box.style.display!=='none';
+    box.style.display=open?'none':'block';
+    if(btn){
+      btn.textContent=(open?'▸ ':'▾ ')+({yue:'睇白話解釋',cmn:'看白话解释',en:'Show plain explanation',vi:'Xem giải thích'})[this.lang];
+      btn.classList.toggle('active',!open);
+    }
+  },
+
+  viewBook(){
+    this.bookRows();
+    const total=this.bookFiltered.length;
+    const countLine=`${({yue:'找到',cmn:'找到',en:'Found',vi:'Tìm được'})[this.lang]} ${total} ${({yue:'段',cmn:'段',en:'passages',vi:'đoạn'})[this.lang]}`;
     setTimeout(()=>{
       const c=document.getElementById('resultCount'); if(c) c.textContent=countLine;
-      this._renderList();
+      this.renderBook();
       this.updateMore();
     },0);
     return `<div class="page">
       <div class="toolbar">
-        <input class="search-input" id="bookSearch" placeholder="${({yue:'搜尋法令、關鍵詞、段落編號…',cmn:'搜索法令、关键词、段落编号…',en:'Search decrees, keywords, passage no.…',vi:'Tìm thánh lệnh, từ khóa, số đoạn…'})[this.lang]}" oninput="App.filterBook(this.value)">
+        <input class="search-input" id="bookSearch" placeholder="${({yue:'搜尋法令、關鍵詞、段落編號…',cmn:'搜索法令、关键词、段落编号…',en:'Search decrees…',vi:'Tìm thánh lệnh…'})[this.lang]}" oninput="App.filterBook(this.value)">
         <select class="filter-select" id="rayFilter" onchange="App.filterBook(document.getElementById('bookSearch').value)">
           <option value="all">${({yue:'全部',cmn:'全部',en:'All',vi:'Tất cả'})[this.lang]}</option>
           <option value="plain">${({yue:'有白話解釋',cmn:'有白话解释',en:'With explanations',vi:'Có giải thích'})[this.lang]}</option>
@@ -329,141 +424,47 @@ const App = {
     </div>`;
   },
 
-  // 🔴 2026-12-13 輝哥鐵則：本系統係「翻譯成中文（繁體粵語）」嘅法令集。
-  //    每種語言介面 = 第一時間顯示【該語言嘅法令文字】＋播【該語言嘅男聲】。
-  //    白話解釋係助力，收喺掣後，唔明先至撳。
-  // 🔴 2026-12-14 輝哥：書嘅結構係「短標題 + 跟住一段正文」，
-  //    之前逐段顯示令標題段睇落「得個名冇內容」。呢度喺渲染層合併（唔改數據／音頻）。
-  _isCatalogLine(t){
-    return /\t|第\s*\d+\s*頁|page\s*\d+|^\d+\.\d+|^\d+$|目錄|目次|contents/i.test(t||'');
-  },
-  _titleBodyMerge(v){
-    // 只合併：短標題(按各語言) + 下一段長正文 + 非目錄 + 四語言都合適
-    const i=v.i;
-    const nxt=this.data.find(x=>x.i===i+1);
-    if(!nxt) return null;
-    const t=(v.yue||'').trim();
-    if(!(t.length>=2 && t.length<15) || this._isCatalogLine(t)) return null;
-    const ny=(nxt.yue||'').trim();
-    if(ny.length<40) return null;
-    // 排除已知 4 個四語言唔一致嘅段
-    if([2842,2917,2937,2970].indexOf(i)>=0) return null;
-    const langs=['yue','cmn','en','vi'];
-    for(const lg of langs){
-      const a=(v[lg]||'').trim(), b=(nxt[lg]||'').trim();
-      if(!(a.length>0 && a.length<60 && b.length>=40)) return null;
-    }
-    return nxt;
-  },
-
-  verseHTML(v){
-    const merged = this._titleBodyMerge(v);
-    const body = merged || v;
-    // 🔴 2026-12-13 輝哥鐵則：本系統係「翻譯成中文（繁體粵語）」嘅法令集。
-    //    每種語言介面 = 第一時間顯示【該語言嘅法令文字】＋播【該語言嘅男聲】。
-    //    白話解釋係助力，收喺掣後，唔明先至撳。
-    const mainText = (body[this.lang] || body.yue || '').trim();
-    const titleText = merged ? (v[this.lang] || v.yue || '').trim() : '';
-    const plainKey = this.lang==='cmn'?'plain_cmn':'plain_yue';
-    let plain = (body[plainKey]||'').trim();
-    if(this.lang==='en'||this.lang==='vi') plain = (body.plain_yue||'').trim();
-    if(!plain || plain==='—') plain = (v[plainKey]||'').trim();
-    const hasPlain = plain && plain!=='—';
-    const L = ({
-      yue:'繁體粵語 · 法令正文',
-      cmn:'普通話 · 法令正文',
-      en:'Sacred Decree · Original Text',
-      vi:'Thánh Lệnh · Bản gốc'
-    })[this.lang];
-    const plainBtn = ({yue:'睇白話解釋',cmn:'看白话解释',en:'Show plain explanation',vi:'Xem giải thích dễ hiểu'})[this.lang];
-    const ref = merged ? body.i : v.i;
-    return `<div class="verse" id="verse-${v.i}">
-      <div class="verse-id"><span>#${v.i}${merged?'+'+body.i:''}</span><span>${L}</span></div>
-      ${titleText ? `<div class="verse-title-gold">${this.esc(titleText)}</div>`:''}
-      ${mainText ? `<div class="verse-original${merged?' merged':''}">${this.esc(mainText)}</div>`
-                 : `<div class="verse-original missing">（此段暫無內容）</div>`}
-      <div class="verse-actions">
-        <button class="mini-btn" onclick="App.speak(${ref})">♪ ${({yue:'聽粵語',cmn:'听普通话',en:'Listen (EN)',vi:'Nghe (VI)'})[this.lang]}</button>
-        <button class="mini-btn" onclick="App.copy(${ref})">⧉ ${({yue:'複製',cmn:'复制',en:'Copy',vi:'Chép'})[this.lang]}</button>
-        ${hasPlain ? `<button class="mini-btn plain-toggle" id="pt-${v.i}" onclick="App.togglePlain(${v.i})">▸ ${plainBtn}</button>`:''}
-      </div>
-      ${hasPlain ? `<div class="verse-plain" id="plain-${v.i}" style="display:none"><div class="verse-plain-label">✦ ${({yue:'白話解釋（助力 · 唔明先睇）',cmn:'白话解释（助力 · 不明才看）',en:'Plain explanation (help, read only if needed)',vi:'Giải thích dễ hiểu (chỉ đọc khi cần)'})[this.lang]}</div><div class="verse-plain-text">${this.esc(plain)}</div></div>`:''}
-    </div>`;
-  },
-
-  togglePlain(i){
-    const box = document.getElementById('plain-'+i);
-    const btn = document.getElementById('pt-'+i);
-    if(!box) return;
-    const open = box.style.display !== 'none';
-    box.style.display = open ? 'none' : 'block';
-    if(btn){
-      const label = open
-        ? ({yue:'睇白話解釋',cmn:'看白话解释',en:'Show plain explanation',vi:'Xem giải thích dễ hiểu'})[this.lang]
-        : ({yue:'收起白話解釋',cmn:'收起白话解释',en:'Hide explanation',vi:'Ẩn giải thích'})[this.lang];
-      btn.textContent = (open ? '▸ ' : '▾ ') + label;
-      btn.classList.toggle('active', !open);
-    }
-  },
-
   filterBook(q){
     q=(q||'').trim().toLowerCase();
     const ray=document.getElementById('rayFilter')?.value||'all';
-    this.bookFiltered = this.data.filter(r=>{
+    this.bookFiltered=(this.data||[]).filter(r=>{
       if(ray==='plain' && (!r.plain_yue||r.plain_yue==='—')) return false;
-      if(!q) return true;
-      const hay = `${r.i} ${r.en} ${r.yue} ${r.cmn} ${r.vi} ${r.plain_yue} ${r.plain_cmn}`.toLowerCase();
+      if(!q) return (r[this.lang]||'').trim().length>0;
+      const hay=`${r.i} ${r.en} ${r.yue} ${r.cmn} ${r.vi} ${r.plain_yue} ${r.plain_cmn}`.toLowerCase();
       return hay.includes(q);
     });
-    this.bookShown = this.PAGE_SIZE;
-    this._renderList();
-    document.getElementById('resultCount').textContent =
-      `${({yue:'找到',cmn:'找到',en:'Found',vi:'Tìm được'})[this.lang]} ${this.bookFiltered.length} ${({yue:'段',cmn:'段',en:'passages',vi:'đoạn'})[this.lang]}`;
+    this.bookShown=this.PAGE_SIZE;
+    const total=this.bookFiltered.length;
+    this.renderBook();
+    const c=document.getElementById('resultCount');
+    if(c) c.textContent=`${({yue:'找到',cmn:'找到',en:'Found',vi:'Tìm được'})[this.lang]} ${total} ${({yue:'段',cmn:'段',en:'passages',vi:'đoạn'})[this.lang]}`;
     this.updateMore();
   },
 
   updateMore(){
     const wrap=document.getElementById('moreWrap');
     if(!wrap) return;
-    if(this.bookShown < this.bookFiltered.length){
-      wrap.innerHTML=`<button class="load-more" onclick="App.loadMore()">${({yue:'載入更多',cmn:'加载更多',en:'Load more',vi:'Xem thêm'})[this.lang]} (${this.bookFiltered.length-this.bookShown})</button>`;
+    const totalEntries=this.buildEntries(this.bookFiltered||[]).length;
+    const shown=Math.min(this.bookShown||this.PAGE_SIZE,totalEntries);
+    if(shown<totalEntries){
+      wrap.innerHTML=`<button class="load-more" onclick="App.loadMore()">${({yue:'載入更多',cmn:'加载更多',en:'Load more',vi:'Xem thêm'})[this.lang]} (${totalEntries-shown})</button>`;
     } else wrap.innerHTML='';
   },
 
-  // 統一渲染：跳過被「標題+正文」合併咗嘅正文段，避免重複
-  _mergedBodyIds(){
-    if(this._mergedCache) return this._mergedCache;
-    const s=new Set();
-    if(!this.data) return s;
-    for(const v of this.data){
-      const m=this._titleBodyMerge(v);
-      if(m) s.add(m.i);
-    }
-    this._mergedCache=s;
-    return s;
-  },
-  _renderList(){
-    const box=document.getElementById('verseList');
-    if(!box) return;
-    const skip=this._mergedBodyIds();
-    const list=(this.bookFiltered||[]).slice(0,this.bookShown||this.PAGE_SIZE)
-      .filter(v=>!skip.has(v.i));
-    box.innerHTML=list.map(v=>this.verseHTML(v)).join('');
-  },
   loadMore(){
-    this.bookShown += this.PAGE_SIZE;
-    this._renderList();
+    this.bookShown=(this.bookShown||this.PAGE_SIZE)+this.PAGE_SIZE;
+    this.renderBook();
     this.updateMore();
   },
 
-  // ---------- 搜尋（獨立頁） ----------
+  // ---------- 搜尋（獨立頁 · 用同一個 entry 渲染器） ----------
   viewSearch(){
     return `<div class="page">
       <div class="toolbar">
-        <input class="search-input" id="searchInput" placeholder="${({yue:'輸入關鍵詞，例如：紫火焰、高我、保護、連結…',cmn:'输入关键词，例如：紫火焰、高我、保护、连结…',en:'Enter a keyword: violet flame, higher self, protection…',vi:'Nhập từ khóa: Ngọn Lửa Tím, Bản Ngã Cao Hơn…'})[this.lang]}" oninput="App.doSearch(this.value)" autofocus>
+        <input class="search-input" id="searchInput" placeholder="${({yue:'輸入關鍵詞，例如：紫火焰、高我、保護、連結…',cmn:'输入关键词…',en:'Enter a keyword…',vi:'Nhập từ khóa…'})[this.lang]}" oninput="App.doSearch(this.value)" autofocus>
       </div>
       <div class="result-count" id="searchCount"></div>
-      <div id="searchList"><div class="empty"><div class="empty-icon">⌕</div>${({yue:'輸入關鍵詞開始搜尋全書',cmn:'输入关键词开始搜索全书',en:'Type a keyword to search the whole book',vi:'Gõ từ khóa để tìm trong toàn sách'})[this.lang]}</div></div>
+      <div id="searchList"><div class="empty"><div class="empty-icon">⌕</div>${({yue:'輸入關鍵詞開始搜尋全書',cmn:'输入关键词开始搜索全书',en:'Type a keyword to search',vi:'Gõ từ khóa để tìm'})[this.lang]}</div></div>
     </div>`;
   },
 
@@ -472,10 +473,11 @@ const App = {
     const list=document.getElementById('searchList');
     const cnt=document.getElementById('searchCount');
     if(!q){ list.innerHTML=''; cnt.textContent=''; return; }
-    const res=this.data.filter(r=>`${r.i} ${r.en} ${r.yue} ${r.cmn} ${r.vi} ${r.plain_yue} ${r.plain_cmn}`.toLowerCase().includes(q)).slice(0,60);
-    cnt.textContent = `${({yue:'找到',cmn:'找到',en:'Found',vi:'Tìm được'})[this.lang]} ${res.length} ${({yue:'段',cmn:'段',en:'passages',vi:'đoạn'})[this.lang]}`;
-    list.innerHTML = res.length ? res.map(v=>this.verseHTML(v)).join('')
-      : `<div class="empty"><div class="empty-icon">⌕</div>${({yue:'冇搵到，試下其他詞',cmn:'没找到，试试其他词',en:'No result — try another word',vi:'Không tìm thấy — thử từ khác'})[this.lang]}</div>`;
+    const res=(this.data||[]).filter(r=>`${r.i} ${r.en} ${r.yue} ${r.cmn} ${r.vi} ${r.plain_yue} ${r.plain_cmn}`.toLowerCase().includes(q)).slice(0,40);
+    cnt.textContent=`${({yue:'找到',cmn:'找到',en:'Found',vi:'Tìm được'})[this.lang]} ${res.length}`;
+    const entries=this.buildEntries(res);
+    list.innerHTML=entries.length ? entries.map(e=>this.entryHTML(e)).join('')
+      : `<div class="empty"><div class="empty-icon">⌕</div>${({yue:'冇搵到，試下其他詞',cmn:'没找到，试试其他词',en:'No result',vi:'Không tìm thấy'})[this.lang]}</div>`;
   },
 
   // ---------- 語音（MP3 男聲優先 · fallback 瀏覽器 TTS） ----------
