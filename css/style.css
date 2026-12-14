@@ -280,3 +280,9 @@ main{max-width:860px;margin:0 auto;padding:22px 18px 40px}
 .verse-trans-text{font-size:14px;line-height:1.8;color:var(--ink)}
 .plain-toggle{margin-left:auto}
 .plain-toggle.active{border-color:var(--green);color:var(--green)}
+
+/* 標題+正文合併顯示（2026-12-14 輝哥：唔可以得個名冇內容） */
+.verse-title-gold{font-size:17px;color:#f2d488;font-weight:700;letter-spacing:.04em;
+  margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--gold-dim);
+  text-shadow:0 1px 0 rgba(201,154,63,.4),0 0 16px rgba(216,178,92,.25)}
+.verse-original.merged{margin-top:0;color:var(--ink)}

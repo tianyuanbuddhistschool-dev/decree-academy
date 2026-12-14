@@ -169,6 +169,7 @@ const App = {
     localStorage.setItem('decree_lang', k);
     this.bookFiltered = [];
     this.bookShown = this.PAGE_SIZE;
+    this._mergedCache = null;
     this.applyStaticLang();
     this.render();
     // 切語言後自動預載該語言音頻（供熄屏背景播放）
@@ -310,6 +311,7 @@ const App = {
     const countLine = `${({yue:'找到',cmn:'找到',en:'Found',vi:'Tìm được'})[this.lang]} ${this.bookFiltered.length} ${({yue:'段',cmn:'段',en:'passages',vi:'đoạn'})[this.lang]}`;
     setTimeout(()=>{
       const c=document.getElementById('resultCount'); if(c) c.textContent=countLine;
+      this._renderList();
       this.updateMore();
     },0);
     return `<div class="page">
@@ -322,7 +324,7 @@ const App = {
         <button class="filter-select" onclick="App.speakBook()" style="color:var(--gold)">♪ ${({yue:'連續朗讀',cmn:'连续朗读',en:'Play all',vi:'Đọc tất cả'})[this.lang]}</button>
       </div>
       <div class="result-count" id="resultCount"></div>
-      <div id="verseList">${shown.map(v=>this.verseHTML(v)).join('')}</div>
+      <div id="verseList"></div>
       <div id="moreWrap"></div>
     </div>`;
   },
@@ -330,11 +332,42 @@ const App = {
   // 🔴 2026-12-13 輝哥鐵則：本系統係「翻譯成中文（繁體粵語）」嘅法令集。
   //    每種語言介面 = 第一時間顯示【該語言嘅法令文字】＋播【該語言嘅男聲】。
   //    白話解釋係助力，收喺掣後，唔明先至撳。
+  // 🔴 2026-12-14 輝哥：書嘅結構係「短標題 + 跟住一段正文」，
+  //    之前逐段顯示令標題段睇落「得個名冇內容」。呢度喺渲染層合併（唔改數據／音頻）。
+  _isCatalogLine(t){
+    return /\t|第\s*\d+\s*頁|page\s*\d+|^\d+\.\d+|^\d+$|目錄|目次|contents/i.test(t||'');
+  },
+  _titleBodyMerge(v){
+    // 只合併：短標題(按各語言) + 下一段長正文 + 非目錄 + 四語言都合適
+    const i=v.i;
+    const nxt=this.data.find(x=>x.i===i+1);
+    if(!nxt) return null;
+    const t=(v.yue||'').trim();
+    if(!(t.length>=2 && t.length<15) || this._isCatalogLine(t)) return null;
+    const ny=(nxt.yue||'').trim();
+    if(ny.length<40) return null;
+    // 排除已知 4 個四語言唔一致嘅段
+    if([2842,2917,2937,2970].indexOf(i)>=0) return null;
+    const langs=['yue','cmn','en','vi'];
+    for(const lg of langs){
+      const a=(v[lg]||'').trim(), b=(nxt[lg]||'').trim();
+      if(!(a.length>0 && a.length<60 && b.length>=40)) return null;
+    }
+    return nxt;
+  },
+
   verseHTML(v){
-    const mainText = (v[this.lang] || v.yue || '').trim();   // 該語言法令正文
+    const merged = this._titleBodyMerge(v);
+    const body = merged || v;
+    // 🔴 2026-12-13 輝哥鐵則：本系統係「翻譯成中文（繁體粵語）」嘅法令集。
+    //    每種語言介面 = 第一時間顯示【該語言嘅法令文字】＋播【該語言嘅男聲】。
+    //    白話解釋係助力，收喺掣後，唔明先至撳。
+    const mainText = (body[this.lang] || body.yue || '').trim();
+    const titleText = merged ? (v[this.lang] || v.yue || '').trim() : '';
     const plainKey = this.lang==='cmn'?'plain_cmn':'plain_yue';
-    let plain = (v[plainKey]||'').trim();
-    if(this.lang==='en'||this.lang==='vi') plain = (v.plain_yue||'').trim();
+    let plain = (body[plainKey]||'').trim();
+    if(this.lang==='en'||this.lang==='vi') plain = (body.plain_yue||'').trim();
+    if(!plain || plain==='—') plain = (v[plainKey]||'').trim();
     const hasPlain = plain && plain!=='—';
     const L = ({
       yue:'繁體粵語 · 法令正文',
@@ -343,13 +376,15 @@ const App = {
       vi:'Thánh Lệnh · Bản gốc'
     })[this.lang];
     const plainBtn = ({yue:'睇白話解釋',cmn:'看白话解释',en:'Show plain explanation',vi:'Xem giải thích dễ hiểu'})[this.lang];
+    const ref = merged ? body.i : v.i;
     return `<div class="verse" id="verse-${v.i}">
-      <div class="verse-id"><span>#${v.i}</span><span>${L}</span></div>
-      ${mainText ? `<div class="verse-original">${this.esc(mainText)}</div>`
+      <div class="verse-id"><span>#${v.i}${merged?'+'+body.i:''}</span><span>${L}</span></div>
+      ${titleText ? `<div class="verse-title-gold">${this.esc(titleText)}</div>`:''}
+      ${mainText ? `<div class="verse-original${merged?' merged':''}">${this.esc(mainText)}</div>`
                  : `<div class="verse-original missing">（此段暫無內容）</div>`}
       <div class="verse-actions">
-        <button class="mini-btn" onclick="App.speak(${v.i})">♪ ${({yue:'聽粵語',cmn:'听普通话',en:'Listen (EN)',vi:'Nghe (VI)'})[this.lang]}</button>
-        <button class="mini-btn" onclick="App.copy(${v.i})">⧉ ${({yue:'複製',cmn:'复制',en:'Copy',vi:'Chép'})[this.lang]}</button>
+        <button class="mini-btn" onclick="App.speak(${ref})">♪ ${({yue:'聽粵語',cmn:'听普通话',en:'Listen (EN)',vi:'Nghe (VI)'})[this.lang]}</button>
+        <button class="mini-btn" onclick="App.copy(${ref})">⧉ ${({yue:'複製',cmn:'复制',en:'Copy',vi:'Chép'})[this.lang]}</button>
         ${hasPlain ? `<button class="mini-btn plain-toggle" id="pt-${v.i}" onclick="App.togglePlain(${v.i})">▸ ${plainBtn}</button>`:''}
       </div>
       ${hasPlain ? `<div class="verse-plain" id="plain-${v.i}" style="display:none"><div class="verse-plain-label">✦ ${({yue:'白話解釋（助力 · 唔明先睇）',cmn:'白话解释（助力 · 不明才看）',en:'Plain explanation (help, read only if needed)',vi:'Giải thích dễ hiểu (chỉ đọc khi cần)'})[this.lang]}</div><div class="verse-plain-text">${this.esc(plain)}</div></div>`:''}
@@ -381,7 +416,7 @@ const App = {
       return hay.includes(q);
     });
     this.bookShown = this.PAGE_SIZE;
-    document.getElementById('verseList').innerHTML = this.bookFiltered.slice(0,this.bookShown).map(v=>this.verseHTML(v)).join('');
+    this._renderList();
     document.getElementById('resultCount').textContent =
       `${({yue:'找到',cmn:'找到',en:'Found',vi:'Tìm được'})[this.lang]} ${this.bookFiltered.length} ${({yue:'段',cmn:'段',en:'passages',vi:'đoạn'})[this.lang]}`;
     this.updateMore();
@@ -395,9 +430,29 @@ const App = {
     } else wrap.innerHTML='';
   },
 
+  // 統一渲染：跳過被「標題+正文」合併咗嘅正文段，避免重複
+  _mergedBodyIds(){
+    if(this._mergedCache) return this._mergedCache;
+    const s=new Set();
+    if(!this.data) return s;
+    for(const v of this.data){
+      const m=this._titleBodyMerge(v);
+      if(m) s.add(m.i);
+    }
+    this._mergedCache=s;
+    return s;
+  },
+  _renderList(){
+    const box=document.getElementById('verseList');
+    if(!box) return;
+    const skip=this._mergedBodyIds();
+    const list=(this.bookFiltered||[]).slice(0,this.bookShown||this.PAGE_SIZE)
+      .filter(v=>!skip.has(v.i));
+    box.innerHTML=list.map(v=>this.verseHTML(v)).join('');
+  },
   loadMore(){
     this.bookShown += this.PAGE_SIZE;
-    document.getElementById('verseList').innerHTML = this.bookFiltered.slice(0,this.bookShown).map(v=>this.verseHTML(v)).join('');
+    this._renderList();
     this.updateMore();
   },
 
