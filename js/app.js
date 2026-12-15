@@ -252,9 +252,7 @@ const App = {
     const chip=document.getElementById('nowChip');
     if(!chip) return;
     if(this._nowRef==null || this._nowEntryId==null){ chip.style.display='none'; return; }
-    let title='';
-    const e=(this._entryMap&&this._entryMap[this._nowEntryId])||this._allEntries().find(x=>x.id===this._nowEntryId);
-    if(e) title=this._clean(e.title||'').replace(/^\d+\.\d+[A-Za-z]?\s*/,'');
+    const title=this._nowTrackTitle(this._nowEntryId);
     const playing=this.audioEl && !this.audioEl.paused && this.playing===true;
     const L=({yue:{now:'正在聽',paused:'已暫停',last:'上次聽',back:'返去'},
               cmn:{now:'正在听',paused:'已暂停',last:'上次听',back:'返回'},
@@ -264,8 +262,25 @@ const App = {
     chip.style.display='flex';
     chip.classList.toggle('paused',!playing);
     chip.innerHTML=`<span class="now-chip-dot"></span>
-      <span class="now-chip-label">${st} · #${this._nowEntryId}${title?' '+this.esc(title.slice(0,22)):''}</span>
+      <span class="now-chip-label">${st} · ${this.esc(title.slice(0,34))}</span>
       <button class="now-chip-btn" onclick="App.returnToPlaying()">↩ ${L.back}</button>`;
+  },
+  // 🔴 2026-12-15 輝哥：播放器顯示「法令編號 + 名稱」（好似 MPV 播放清單嘅曲目名）
+  //   標題行嘅編號可能排喺頭或尾（OCR 原文），統一排成「編號 名稱」
+  _nowTrackTitle(id){
+    if(id==null) id=(this._nowEntryId!=null)?this._nowEntryId:(this._nowRef!=null?this._entryIdOfRef(this._nowRef):null);
+    if(id==null) return '';
+    let e=(this._entryMap&&this._entryMap[id])||null;
+    if(!e){ try{ e=this._allEntries().find(x=>x.id===id)||null; }catch(err){} }
+    const raw=e?this._clean(e.title||''):'';
+    if(!raw) return '#'+id;
+    const m=raw.match(/\d+\.\d+[A-Za-z]?/);
+    if(m){
+      const code=m[0];
+      const name=this._clean(raw.replace(code,' '));
+      return name?`${code} ${name}`:code;
+    }
+    return raw;
   },
   // 由任何地方（書籤頁／其他頁）一撳返去而家聽緊嗰條法令，綠色高亮照舊
   returnToPlaying(){
@@ -1091,7 +1106,7 @@ const App = {
     this.audioEl.setAttribute('playsinline','');
     this.audioEl.addEventListener('ended', ()=>this._nextAudio());
     this.audioEl.addEventListener('error', ()=>this._audioFallback());
-    this.audioEl.addEventListener('timeupdate', ()=>this._syncPositionState());
+    this.audioEl.addEventListener('timeupdate', ()=>{ this._syncPositionState(); this.updateVoiceBar(); });
     this.audioEl.addEventListener('play', ()=>this._setPlaybackState('playing'));
     this.audioEl.addEventListener('pause', ()=>this._setPlaybackState('paused'));
     this.setupMediaSession();
@@ -1325,7 +1340,7 @@ const App = {
     this._nowEntryId = (ref!=null) ? (entryId!=null ? entryId : this._entryIdOfRef(ref)) : null;
     this._clearHighlight();
     // 🔴 熄屏續播：喺 play() 之前【同步】註冊／刷新 MediaSession（DAVID.md 鐵則）
-    this._nowPlayingTitle = (ref!=null) ? `法令 #${ref}` : '聖火令 · 教導';
+    this._nowPlayingTitle = (ref!=null) ? ('聖火令 · '+this._nowTrackTitle(this._nowEntryId)) : '聖火令 · 教導';
     this._ensureMediaSession();
     a.src = path;
     if(this._msSetMeta){
@@ -1483,7 +1498,10 @@ const App = {
     bar.id='voiceBarBar'; bar.className='voicebar';
     bar.innerHTML=`
       <span class="vb-dot"></span>
-      <span class="vb-label" id="vbLabel">♪ ${({yue:'正在朗讀',cmn:'正在朗读',en:'Playing',vi:'Đang đọc'})[this.lang]}</span>
+      <div class="vb-info">
+        <div class="vb-title" id="vbTitle"></div>
+        <div class="vb-label" id="vbLabel">♪ ${({yue:'正在朗讀',cmn:'正在朗读',en:'Playing',vi:'Đang đọc'})[this.lang]}</div>
+      </div>
       <button class="vb-btn" id="vbBack" onclick="App.returnToPlaying()" title="${({yue:'返去而家聽緊嗰條法令',cmn:'返回现在听的那条法令',en:'Back to the decree now playing',vi:'Quay lại thánh lệnh đang nghe'})[this.lang]}">↩</button>
       <button class="vb-btn" onclick="App.toggleVoice()" id="vbToggle">⏸</button>
       <button class="vb-btn" onclick="App.stopVoice()">✕</button>`;
@@ -1494,15 +1512,23 @@ const App = {
     const bar=document.getElementById('voiceBarBar');
     if(!bar) return;
     const lbl=document.getElementById('vbLabel');
+    const ttl=document.getElementById('vbTitle');
     const tgl=document.getElementById('vbToggle');
     const paused = this.playing==='paused' || VoiceEngine.paused;
+    if(ttl){
+      // 🔴 2026-12-15 輝哥：播放器顯示法令編號＋名稱（好似 MPV 咁）
+      const name=this._nowTrackTitle();
+      if(ttl.textContent!==name) ttl.textContent=name;
+      ttl.title=name;
+    }
     if(lbl){
       let prog='';
       if(this.audioEl && this.audioEl.duration){
         const cur=Math.floor(this.audioEl.currentTime), tot=Math.floor(this.audioEl.duration);
         prog=` ${Math.floor(cur/60)}:${String(cur%60).padStart(2,'0')} / ${Math.floor(tot/60)}:${String(tot%60).padStart(2,'0')}`;
       } else if(VoiceEngine.queueIndex>=0){ prog=` ${VoiceEngine.queueIndex+1}/${VoiceEngine.queue.length}`; }
-      lbl.textContent=(paused?'⏸ ':'♪ ')+({yue:'朗讀中',cmn:'朗读中',en:'Reading',vi:'Đang đọc'})[this.lang]+prog;
+      const txt=(paused?'⏸ ':'♪ ')+({yue:'朗讀中',cmn:'朗读中',en:'Reading',vi:'Đang đọc'})[this.lang]+prog;
+      if(lbl.textContent!==txt) lbl.textContent=txt;
     }
     if(tgl) tgl.textContent=paused?'▶':'⏸';
     bar.classList.toggle('paused', paused);

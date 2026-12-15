@@ -1,5 +1,5 @@
 /* 聖火令 · Service Worker（PWA + 背景播放支援） */
-const CACHE = 'sheng-huoling-v28';
+const CACHE = 'sheng-huoling-v29';
 // 🔴 2026-12-14：加 decrees.json 入 CORE，確保離線首次開啟都有數據（原本只 network-first）
 const CORE = [
   './',
