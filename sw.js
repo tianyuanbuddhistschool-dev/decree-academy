@@ -1,5 +1,6 @@
 /* 聖火令 · Service Worker（PWA + 背景播放支援） */
-const CACHE = 'sheng-huoling-v18';
+const CACHE = 'sheng-huoling-v28';
+// 🔴 2026-12-14：加 decrees.json 入 CORE，確保離線首次開啟都有數據（原本只 network-first）
 const CORE = [
   './',
   './index.html',
@@ -7,9 +8,12 @@ const CORE = [
   './js/app.js',
   './js/voice.js',
   './data/lessons.js',
+  './data/decrees.json',
   './manifest.webmanifest',
   './assets/logo-512.png',
   './assets/icon-192.png',
+  './assets/icon-maskable-192.png',
+  './assets/icon-maskable-512.png',
   './assets/favicon-32.png'
 ];
 
@@ -44,6 +48,22 @@ self.addEventListener('fetch', (e)=>{
         }catch(err){
           return new Response('', {status:503});
         }
+      })
+    );
+    return;
+  }
+  // 🔴 數據檔（data/）：stale-while-revalidate —— 離線秒開，在線背景更新
+  if(/\/(data)\//.test(url.pathname)){
+    e.respondWith(
+      caches.match(req).then(hit=>{
+        const net = fetch(req).then(res=>{
+          if(res && res.ok){
+            const copy=res.clone();
+            caches.open(CACHE).then(c=>c.put(req,copy)).catch(()=>{});
+          }
+          return res;
+        }).catch(()=>hit);
+        return hit || net;
       })
     );
     return;

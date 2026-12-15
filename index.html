@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 
@@ -36,6 +36,9 @@
 </header>
 
 <!-- 主內容 -->
+<!-- 離線狀態提示（2026-12-14：離線都能播已下載嘅法令） -->
+<div id="offlineBadge" class="offline-badge" style="display:none" data-yue="離線模式 · 可播放已下載內容" data-cmn="离线模式 · 可播放已下载内容" data-en="Offline · playing downloaded content" data-vi="Ngoại tuyến · phát nội dung đã tải"></div>
+
 <main id="main"></main>
 
 <!-- 底部導航 -->
@@ -60,11 +63,13 @@
 </button>
 
 <script src="data/lessons.js?v=4"></script>
+<script src="data/catalog.js?v=1"></script>
+<script src="data/timing.js?v=1"></script>
 <script src="js/voice.js?v=2"></script>
-<script src="js/app.js?v=11"></script>
+<script src="js/app.js?v=18"></script>
 <script>
 if('serviceWorker' in navigator){
-  window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js?v=16').catch(function(){}); });
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js?v=28').catch(function(){}); });
 }
 </script>
 </body>

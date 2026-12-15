@@ -286,3 +286,79 @@ main{max-width:860px;margin:0 auto;padding:22px 18px 40px}
   margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--gold-dim);
   text-shadow:0 1px 0 rgba(201,154,63,.4),0 0 16px rgba(216,178,92,.25)}
 .verse-original.merged,.verse-original.with-title{margin-top:0;color:var(--ink)}
+
+/* 重複誦讀咒語（2026-12-14 輝哥：書講幾多次就出幾多次） */
+.rep-badge{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:10px;
+  background:rgba(216,178,92,.16);border:1px solid var(--gold-dim);
+  color:#f2d488;font-size:10px;letter-spacing:.05em}
+.verse.repeated{border-left:2px solid var(--gold)}
+
+/* 離線狀態提示（2026-12-14） */
+.offline-badge{position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:60;
+  padding:6px 14px;border-radius:16px;font-size:11px;letter-spacing:.03em;
+  background:rgba(216,178,92,.16);border:1px solid var(--gold-dim);color:#f2d488;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);pointer-events:none;white-space:nowrap}
+
+/* 書籤 + 讀到尾（2026-12-14 輝哥） */
+.bm-btn{font-size:16px;line-height:1;min-width:30px;color:var(--gold-dim)}
+.bm-btn.on{color:#f2d488;background:rgba(216,178,92,.14);border-color:var(--gold)}
+
+/* 法令目錄（2026-12-14 輝哥） */
+.catalog-modal{max-width:640px;width:92vw;max-height:86vh;display:flex;flex-direction:column}
+.catalog-overlay{z-index:80}
+.cat-close{float:right;background:none;border:none;color:var(--gold);font-size:18px;cursor:pointer}
+.catalog-scroll{overflow-y:auto;flex:1;padding:4px 4px 12px;-webkit-overflow-scrolling:touch}
+.cat-group{margin-bottom:16px}
+.cat-group-head{display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(216,178,92,.10);
+  border-left:3px solid var(--gold);border-radius:6px}
+.cat-num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;
+  border-radius:50%;background:var(--gold);color:#0b0d0b;font-weight:700;font-size:13px}
+.cat-gname{font-size:15px;color:#f2d488;font-weight:700}
+.cat-gdesc{font-size:11px;color:var(--ink-dim);margin:5px 0 8px 12px}
+.cat-items{display:flex;flex-direction:column;gap:5px}
+.cat-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;
+  padding:9px 12px;background:var(--panel);border:1px solid var(--line-soft);border-radius:8px;
+  cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s}
+.cat-item:active,.cat-item:hover{border-color:var(--gold);background:rgba(216,178,92,.08)}
+.cat-code{font-size:10px;color:var(--gold-dim);font-family:ui-monospace,monospace}
+.cat-title{font-size:14px;color:#f2d488;font-weight:600}
+.cat-brief{font-size:11px;color:var(--ink-dim);line-height:1.5}
+.jump-flash{animation:jumpflash 2.2s ease-out}
+@keyframes jumpflash{0%,40%{box-shadow:0 0 0 2px var(--gold) inset,0 0 22px rgba(216,178,92,.5)}
+  100%{box-shadow:none}}
+
+/* 目錄 v2：分頁＋搜尋＋逐段索引（2026-12-14） */
+.cat-tabs{display:flex;gap:6px;padding:0 16px 8px;border-bottom:1px solid var(--line-soft)}
+.cat-tab{flex:1;padding:9px 6px;background:none;border:none;border-bottom:2px solid transparent;
+  color:var(--ink-dim);font-size:13px;cursor:pointer;white-space:nowrap}
+.cat-tab.active{color:#f2d488;border-bottom-color:var(--gold);font-weight:700}
+.cat-search{padding:10px 16px}
+.cat-search input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line-soft);
+  background:rgba(255,255,255,.04);color:var(--ink);font-size:14px;outline:none}
+.cat-search input:focus{border-color:var(--gold)}
+.cat-count{font-size:11px;color:var(--gold-dim);padding:2px 4px 8px}
+.cat-item.seg{border-left:2px solid var(--gold-dim)}
+.cat-plain{font-size:11px;color:var(--green);line-height:1.5;margin-top:2px;opacity:.85}
+.cat-more{font-size:11px;color:var(--ink-dim);text-align:center;padding:14px}
+.cat-item.approx{border-left:2px dashed var(--gold-dim);opacity:.85}
+
+/* 逐句綠色高亮（2026-12-15 輝哥：朗讀邊句邊句變綠，方便記錄） */
+.hl-seg{display:block}
+.hl-line{display:block;border-radius:4px;padding:1px 4px;margin:0 -4px;
+  transition:background .18s,color .18s,box-shadow .18s}
+.hl-line.done{color:var(--green);opacity:.72}
+.hl-line.reading{color:#7dffb0;background:rgba(74,222,128,.16);
+  box-shadow:inset 3px 0 0 #4ade80;font-weight:600;opacity:1}
+
+/* 正在聽 · 返去條（2026-12-15 輝哥：轉去書籤／篩選，唔會唔見咗聽緊嗰條法令同綠色高亮） */
+.now-chip{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;
+  border-radius:10px;background:rgba(74,222,128,.10);border:1px solid rgba(74,222,128,.55);
+  color:#7dffb0;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.now-chip.paused{background:rgba(216,178,92,.10);border-color:var(--gold-dim);color:#f2d488}
+.now-chip-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;flex:0 0 auto}
+.now-chip.paused .now-chip-dot{background:var(--gold);box-shadow:none}
+.now-chip-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.now-chip-btn{flex:0 0 auto;padding:5px 10px;border-radius:8px;border:1px solid rgba(74,222,128,.6);
+  background:rgba(74,222,128,.14);color:#7dffb0;font-size:12px;font-weight:700;cursor:pointer}
+.now-chip.paused .now-chip-btn{border-color:var(--gold-dim);background:rgba(216,178,92,.12);color:#f2d488}
+.now-chip-btn:active{opacity:.75}

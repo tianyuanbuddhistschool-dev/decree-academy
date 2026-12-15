@@ -1,0 +1,786 @@
+[
+ {
+  "code": "0.01",
+  "name": "紫羅蘭火焰同光之管法令",
+  "en": "Violet Fire and Tube of Light Decree",
+  "page": 10,
+  "start_i": 565,
+  "confidence": 85
+ },
+ {
+  "code": "0.02",
+  "name": "偉大太陽圓盤",
+  "en": "Great Sun Disc",
+  "page": 11,
+  "start_i": 571,
+  "confidence": 80
+ },
+ {
+  "code": "0.02A",
+  "name": "傾注金色平安嘅光輝之油！",
+  "en": "Pour out the Radiant Oil of Golden Peace!",
+  "page": 12,
+  "start_i": 582,
+  "confidence": 85
+ },
+ {
+  "code": "0.02B",
+  "name": "平安以羅欣之路",
+  "en": "Path of the Elohim of Peace",
+  "page": 13,
+  "start_i": 590,
+  "confidence": 90
+ },
+ {
+  "code": "0.03",
+  "name": "大能宇宙嘅奧祕光芒",
+  "en": "Mighty Cosmos’ Secret Rays",
+  "page": 15,
+  "start_i": 625,
+  "confidence": 90
+ },
+ {
+  "code": "0.04",
+  "name": "上帝係我嘅勝利",
+  "en": "God is My Victory",
+  "page": 16,
+  "start_i": 634,
+  "confidence": 90
+ },
+ {
+  "code": "0.05",
+  "name": "我是警醒、清醒、清醒！",
+  "en": "I AM Alert, Awake, Awake!",
+  "page": 17,
+  "start_i": 670,
+  "confidence": 90
+ },
+ {
+  "code": "0.06",
+  "name": "哦，大能嘅生命三重火焰",
+  "en": "O Mighty Threefold Flame of Life",
+  "page": 18,
+  "start_i": 677,
+  "confidence": 90
+ },
+ {
+  "code": "0.07",
+  "name": "我是上帝之子",
+  "en": "I AM a Son of God",
+  "page": 19,
+  "start_i": 696,
+  "confidence": 90
+ },
+ {
+  "code": "0.07A",
+  "name": "我是心之光",
+  "en": "I AM the Light of the Heart",
+  "page": 20,
+  "start_i": 700,
+  "confidence": 90
+ },
+ {
+  "code": "0.08",
+  "name": "大中央太陽磁石祈請",
+  "en": "Great Central Sun Magnet Invocation",
+  "page": 21,
+  "start_i": 710,
+  "confidence": 90
+ },
+ {
+  "code": "0.10",
+  "name": "數至九法令",
+  "en": "Count-to-Nine Decree",
+  "page": 22,
+  "start_i": 740,
+  "confidence": 90
+ },
+ {
+  "code": "0.20",
+  "name": "基督懷抱你所愛嘅人",
+  "en": "Christ-Enfoldment of Ones you Love",
+  "page": 23,
+  "start_i": 748,
+  "confidence": 90
+ },
+ {
+  "code": "0.21",
+  "name": "契合",
+  "en": "Attunement",
+  "page": 24,
+  "start_i": 755,
+  "confidence": 90
+ },
+ {
+  "code": "0.30",
+  "name": "太陽光環",
+  "en": "Solar Ring",
+  "page": 25,
+  "start_i": 777,
+  "confidence": 90
+ },
+ {
+  "code": "1.30",
+  "name": "心、頭同手法令",
+  "en": "Heart, Head, and Hand Decrees",
+  "page": 27,
+  "start_i": 802,
+  "confidence": 90
+ },
+ {
+  "code": "1.31",
+  "name": "我是守衛！",
+  "en": "I AM the Guard!",
+  "page": 30,
+  "start_i": 888,
+  "confidence": 90
+ },
+ {
+  "code": "1.32",
+  "name": "守衛、守衛、守衛我哋！",
+  "en": "Guard, Guard, Guard Us!",
+  "page": 31,
+  "start_i": 927,
+  "confidence": 90
+ },
+ {
+  "code": "1.33",
+  "name": "我是之光嘅無敵保護！",
+  "en": "Invincible Protection of the Light I AM!",
+  "page": 31,
+  "start_i": 931,
+  "confidence": 90
+ },
+ {
+  "code": "4.01",
+  "name": "世界兒女法令",
+  "en": "Decree for the World’s Children",
+  "page": 32,
+  "start_i": 938,
+  "confidence": 90
+ },
+ {
+  "code": "5.00",
+  "name": "六個大能宇宙之光呼請",
+  "en": "Six Mighty Cosmic Light Calls",
+  "page": 34,
+  "start_i": 951,
+  "confidence": 90
+ },
+ {
+  "code": "5.01",
+  "name": "自由神聖之光法令",
+  "en": "Decree for Freedom’s Holy Light",
+  "page": 35,
+  "start_i": 962,
+  "confidence": 90
+ },
+ {
+  "code": "5.02",
+  "name": "更多紫羅蘭火焰",
+  "en": "More Violet Fire",
+  "page": 36,
+  "start_i": 987,
+  "confidence": 90
+ },
+ {
+  "code": "5.03",
+  "name": "偉大宇宙之光法令",
+  "en": "Decree for the Great Cosmic Light",
+  "page": 37,
+  "start_i": 1002,
+  "confidence": 90
+ },
+ {
+  "code": "6.04",
+  "name": "全天候保護",
+  "en": "Round the Clock Protection",
+  "page": 40,
+  "start_i": 1057,
+  "confidence": 80
+ },
+ {
+  "code": "6.05",
+  "name": "出行保護",
+  "en": "Traveling Protection",
+  "page": 42,
+  "start_i": 1093,
+  "confidence": 90
+ },
+ {
+  "code": "7.05",
+  "name": "逆轉潮汐",
+  "en": "Reverse the Tide",
+  "page": 43,
+  "start_i": 3206,
+  "confidence": 90
+ },
+ {
+  "code": "7.07",
+  "name": "釋放元素精靈",
+  "en": "Set the Elementals Free",
+  "page": 44,
+  "start_i": 1104,
+  "confidence": 80
+ },
+ {
+  "code": "7.07A",
+  "name": "光，賜我自由！",
+  "en": "Light, Set Me Free!",
+  "page": 44,
+  "start_i": 1122,
+  "confidence": 90
+ },
+ {
+  "code": "7.08",
+  "name": "世界和平",
+  "en": "World Peace",
+  "page": 46,
+  "start_i": 1149,
+  "confidence": 90
+ },
+ {
+  "code": "7.09A",
+  "name": "基列香膏",
+  "en": "The Balm of Gilead",
+  "page": 47,
+  "start_i": 1154,
+  "confidence": 80
+ },
+ {
+  "code": "7.10A",
+  "name": "我是光",
+  "en": "I AM Light",
+  "page": 47,
+  "start_i": 1127,
+  "confidence": 90
+ },
+ {
+  "code": "7.20",
+  "name": "世界慈悲法令",
+  "en": "Decree for World Mercy",
+  "page": 48,
+  "start_i": 1170,
+  "confidence": 80
+ },
+ {
+  "code": "7.21",
+  "name": "除去我們一切疑惑與恐懼",
+  "en": "Strip Us of All Doubt and Fear",
+  "page": 49,
+  "start_i": 1212,
+  "confidence": 90
+ },
+ {
+  "code": "7.22",
+  "name": "自由之友",
+  "en": "Friends of Freedom",
+  "page": 50,
+  "start_i": 1228,
+  "confidence": 90
+ },
+ {
+  "code": "7.23",
+  "name": "為世界與個人自由",
+  "en": "For World and Individual Freedom",
+  "page": 51,
+  "start_i": 1242,
+  "confidence": 90
+ },
+ {
+  "code": "7.24",
+  "name": "自由之杯",
+  "en": "Cup of Freedom",
+  "page": 52,
+  "start_i": 1270,
+  "confidence": 90
+ },
+ {
+  "code": "7.25",
+  "name": "光之圓盤啊",
+  "en": "O Disk of Light",
+  "page": 53,
+  "start_i": 1273,
+  "confidence": 85
+ },
+ {
+  "code": "7.26",
+  "name": "自由之火焰訴說",
+  "en": "The Flame of Freedom Speaks",
+  "page": 53,
+  "start_i": 1276,
+  "confidence": 90
+ },
+ {
+  "code": "7.27",
+  "name": "世界勝利",
+  "en": "World Victory",
+  "page": 54,
+  "start_i": 1297,
+  "confidence": 90
+ },
+ {
+  "code": "7.28",
+  "name": "以紫火充溢大地",
+  "en": "Charge the Earth with Violet Fire",
+  "page": 56,
+  "start_i": 1295,
+  "confidence": 80
+ },
+ {
+  "code": "7.29",
+  "name": "偉大業力法庭",
+  "en": "Great Karmic Board",
+  "page": 57,
+  "start_i": 1310,
+  "confidence": 80
+ },
+ {
+  "code": "7.30",
+  "name": "宇宙自由之活火焰",
+  "en": "The Living Flame of Cosmic Freedom",
+  "page": 59,
+  "start_i": 1391,
+  "confidence": 90
+ },
+ {
+  "code": "7.32",
+  "name": "保護我們的青年",
+  "en": "Protect Our Youth",
+  "page": 60,
+  "start_i": 1396,
+  "confidence": 90
+ },
+ {
+  "code": "8.00",
+  "name": "大能之光啊",
+  "en": "O Mighty Light",
+  "page": 60,
+  "start_i": 1437,
+  "confidence": 90
+ },
+ {
+  "code": "7.33",
+  "name": "愛國者法令",
+  "en": "The Patriot’s Decree",
+  "page": 61,
+  "start_i": 1411,
+  "confidence": 90
+ },
+ {
+  "code": "8.00",
+  "name": "大能之光啊",
+  "en": "O Mighty Light",
+  "page": 63,
+  "start_i": 1437,
+  "confidence": 90
+ },
+ {
+  "code": "8.01",
+  "name": "勿忘我",
+  "en": "Forget Me Not",
+  "page": 64,
+  "start_i": 1453,
+  "confidence": 90
+ },
+ {
+  "code": "10.00",
+  "name": "主邁克爾",
+  "en": "Lord Michael",
+  "page": 67,
+  "start_i": 1479,
+  "confidence": 90
+ },
+ {
+  "code": "10.01",
+  "name": "光之保護",
+  "en": "Light’s Protection",
+  "page": 68,
+  "start_i": 1483,
+  "confidence": 80
+ },
+ {
+  "code": "10.03",
+  "name": "我是上帝的旨意",
+  "en": "I AM God’s Will",
+  "page": 69,
+  "start_i": 1521,
+  "confidence": 90
+ },
+ {
+  "code": "10.05",
+  "name": "赫拉克勒斯啊，禰這伊洛欣",
+  "en": "O Hercules, Thou Elohim",
+  "page": 72,
+  "start_i": 1551,
+  "confidence": 90
+ },
+ {
+  "code": "10.06",
+  "name": "親愛的大天使邁克爾",
+  "en": "Beloved Archangel Michael",
+  "page": 73,
+  "start_i": 1560,
+  "confidence": 80
+ },
+ {
+  "code": "10.07",
+  "name": "我是邁克爾，邁克爾，邁克爾！",
+  "en": "I AM Michael, Michael, Michael!",
+  "page": 74,
+  "start_i": 1595,
+  "confidence": 90
+ },
+ {
+  "code": "10.08",
+  "name": "偉大神聖指導者",
+  "en": "The Great Divine Director",
+  "page": 75,
+  "start_i": 1620,
+  "confidence": 90
+ },
+ {
+  "code": "10.11",
+  "name": "我是臨在啊，禰乃大師",
+  "en": "I AM Presence, Thou Art Master",
+  "page": 76,
+  "start_i": 1607,
+  "confidence": 80
+ },
+ {
+  "code": "10.12",
+  "name": "來自上帝之心的藍火力量",
+  "en": "Blue-Flame Power from the Heart of God",
+  "page": 77,
+  "start_i": 1642,
+  "confidence": 90
+ },
+ {
+  "code": "10.13",
+  "name": "親愛的蘇裏亞",
+  "en": "Beloved Surya",
+  "page": 78,
+  "start_i": 1654,
+  "confidence": 90
+ },
+ {
+  "code": "10.14",
+  "name": "致親愛的大能阿斯特蕾亞之法令",
+  "en": "Decree to Beloved Mighty Astrea",
+  "page": 79,
+  "start_i": 1667,
+  "confidence": 90
+ },
+ {
+  "code": "10.15",
+  "name": "邁克爾，信心之大天使",
+  "en": "Michael, Archangel of Faith",
+  "page": 80,
+  "start_i": 1678,
+  "confidence": 90
+ },
+ {
+  "code": "10.16",
+  "name": "藍色閃電乃禰之愛",
+  "en": "Blue Lightning Is Thy Love",
+  "page": 81,
+  "start_i": 1694,
+  "confidence": 90
+ },
+ {
+  "code": "10.18",
+  "name": "甜美順服於我們神聖之誓言",
+  "en": "Sweet Surrender to our Holy Vow",
+  "page": 82,
+  "start_i": 1704,
+  "confidence": 90
+ },
+ {
+  "code": "10.22",
+  "name": "大天使邁克爾，助我！",
+  "en": "Archangel Michael, Help Me!",
+  "page": 83,
+  "start_i": 1713,
+  "confidence": 90
+ },
+ {
+  "code": "15.01",
+  "name": "世界之母已頒定",
+  "en": "The Mother of the World has Ordained",
+  "page": 84,
+  "start_i": 1737,
+  "confidence": 85
+ },
+ {
+  "code": "20.00",
+  "name": "啟明之祈請",
+  "en": "Invocation of Illumination",
+  "page": 88,
+  "start_i": 1767,
+  "confidence": 90
+ },
+ {
+  "code": "20.01",
+  "name": "金色和平之波",
+  "en": "Golden Waves of Peace",
+  "page": 90,
+  "start_i": 1791,
+  "confidence": 90
+ },
+ {
+  "code": "20.03",
+  "name": "平衡我內的三重火焰！",
+  "en": "Balance the Threefold Flame in Me!",
+  "page": 91,
+  "start_i": 1808,
+  "confidence": 90
+ },
+ {
+  "code": "20.04",
+  "name": "啟明之呼請",
+  "en": "Call for Illumination",
+  "page": 92,
+  "start_i": 1812,
+  "confidence": 90
+ },
+ {
+  "code": "20.05",
+  "name": "蓮花火焰",
+  "en": "Lotus Flame",
+  "page": 93,
+  "start_i": 1830,
+  "confidence": 90
+ },
+ {
+  "code": "20.07",
+  "name": "審判之呼請「她們不得通過！」",
+  "en": "The Judgment Call “They Shall Not Pass!”",
+  "page": 94,
+  "start_i": 1843,
+  "confidence": 85
+ },
+ {
+  "code": "20.09",
+  "name": "「我逐出門檻之居者！」",
+  "en": "“I Cast Out the Dweller-on-the-Threshold!”",
+  "page": 95,
+  "start_i": 1868,
+  "confidence": 90
+ },
+ {
+  "code": "20.10",
+  "name": "我接受和平之禮！",
+  "en": "I Accept the Gift of Peace!",
+  "page": 96,
+  "start_i": 1919,
+  "confidence": 90
+ },
+ {
+  "code": "20.13",
+  "name": "中央太陽之金色火焰",
+  "en": "Golden Flame of the Central Sun",
+  "page": 100,
+  "start_i": 1958,
+  "confidence": 85
+ },
+ {
+  "code": "20.15",
+  "name": "兄弟情誼法令",
+  "en": "Decree for Brotherhood",
+  "page": 101,
+  "start_i": 1959,
+  "confidence": 80
+ },
+ {
+  "code": "20.16",
+  "name": "啟明行動之七呼請",
+  "en": "Seven Calls for Illumined Action",
+  "page": 102,
+  "start_i": 1988,
+  "confidence": 90
+ },
+ {
+  "code": "20.19",
+  "name": "蘭託之禱文",
+  "en": "Lanto’s Prayer",
+  "page": 103,
+  "start_i": 2031,
+  "confidence": 80
+ },
+ {
+  "code": "20.20",
+  "name": "向太陽致敬",
+  "en": "Salutation to the Sun",
+  "page": 104,
+  "start_i": 2047,
+  "confidence": 80
+ },
+ {
+  "code": "20.21",
+  "name": "天父天母光之咒語",
+  "en": "Father-Mother Light Mantra",
+  "page": 104,
+  "start_i": 2030,
+  "confidence": 90
+ },
+ {
+  "code": "22.00",
+  "name": "喬達摩佛陀「全然為上帝！」",
+  "en": "“Be All of God!” by Gautama Buddha",
+  "page": 105,
+  "start_i": 2038,
+  "confidence": 85
+ },
+ {
+  "code": "30.00",
+  "name": "永遠屬禰",
+  "en": "Forever Thine",
+  "page": 109,
+  "start_i": 2127,
+  "confidence": 80
+ },
+ {
+  "code": "30.01",
+  "name": "保持我的火焰熾燃",
+  "en": "Keep My Flame Blazing",
+  "page": 110,
+  "start_i": 2117,
+  "confidence": 90
+ },
+ {
+  "code": "30.02",
+  "name": "神聖基督自我之進堂詠",
+  "en": "Introit to the Holy Christ Self",
+  "page": 112,
+  "start_i": 2173,
+  "confidence": 80
+ },
+ {
+  "code": "30.03",
+  "name": "崇敬上帝",
+  "en": "Adoration to God",
+  "page": 113,
+  "start_i": 2129,
+  "confidence": 80
+ },
+ {
+  "code": "30.05",
+  "name": "我向禰高舉我之杯",
+  "en": "I Raise My Cup to Thee",
+  "page": 114,
+  "start_i": 2204,
+  "confidence": 80
+ },
+ {
+  "code": "30.07",
+  "name": "光之玫瑰啊，請降臨",
+  "en": "Rose of Light, O Come",
+  "page": 115,
+  "start_i": 2141,
+  "confidence": 90
+ },
+ {
+  "code": "30.08",
+  "name": "賢士之約",
+  "en": "The Covenant of the Magi",
+  "page": 116,
+  "start_i": 2152,
+  "confidence": 90
+ },
+ {
+  "code": "30.10",
+  "name": "愛之道",
+  "en": "The Way of Love",
+  "page": 117,
+  "start_i": 2158,
+  "confidence": 90
+ },
+ {
+  "code": "30.11",
+  "name": "看吶，愛！",
+  "en": "Behold Love!",
+  "page": 118,
+  "start_i": 2165,
+  "confidence": 90
+ },
+ {
+  "code": "70.11",
+  "name": "我是紫火焰",
+  "en": "I AM the Violet Flame",
+  "page": 165,
+  "start_i": 2812,
+  "confidence": 90
+ },
+ {
+  "code": "70.12",
+  "name": "光輝螺旋紫火焰",
+  "en": "Radiant Spiral Violet Flame",
+  "page": 166,
+  "start_i": 2818,
+  "confidence": 90
+ },
+ {
+  "code": "70.13",
+  "name": "來自上帝之心的紫火焰",
+  "en": "Violet Flame from the Heart of God",
+  "page": 167,
+  "start_i": 2839,
+  "confidence": 90
+ },
+ {
+  "code": "70.14",
+  "name": "紫火焰啊，來吧，紫火焰！",
+  "en": "O Violet Flame, Come, Violet Flame!",
+  "page": 168,
+  "start_i": 2851,
+  "confidence": 90
+ },
+ {
+  "code": "70.15",
+  "name": "聖日耳曼啊，賜下紫火焰",
+  "en": "O Saint Germain, Send Violet Flame",
+  "page": 169,
+  "start_i": 2879,
+  "confidence": 90
+ },
+ {
+  "code": "70.16",
+  "name": "寬恕之法",
+  "en": "The Law of Forgiveness",
+  "page": 171,
+  "start_i": 2894,
+  "confidence": 90
+ },
+ {
+  "code": "70.17",
+  "name": "紫－深紫－粉紅",
+  "en": "Violet-Purple-Pink",
+  "page": 173,
+  "start_i": 2913,
+  "confidence": 90
+ },
+ {
+  "code": "70.18",
+  "name": "大角星啊，光明的受福之靈",
+  "en": "Arcturus, Blessed Being Bright",
+  "page": 174,
+  "start_i": 2924,
+  "confidence": 90
+ },
+ {
+  "code": "70.19",
+  "name": "紫火焰乃……",
+  "en": "Violet Flame Is . . .",
+  "page": 175,
+  "start_i": 3175,
+  "confidence": 80
+ },
+ {
+  "code": "73.00",
+  "name": "紫火焰啊，溢滿世界！",
+  "en": "O Violet Flame, Flood the World!",
+  "page": 178,
+  "start_i": 3017,
+  "confidence": 90
+ }
+]
