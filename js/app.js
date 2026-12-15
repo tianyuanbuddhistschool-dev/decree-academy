@@ -74,7 +74,7 @@ const App = {
     this.preload = {running:true, lang, done:0, total:list.length, ok:0, fail:0, cancelled:false};
     if(!silent) this._showPreloadBar();
 
-    const CONC = 6;
+    const CONC = 4;
     let idx = 0;
     const next = () => {
       if(this.preload.cancelled) return;
@@ -92,8 +92,11 @@ const App = {
       // 直接 fetch 就夠 —— sw.js 嘅 cache-first 會自動存入 Cache Storage
       fetch(item.url, {cache:'default'})
         .then(res => {
-          if(res && (res.ok || res.type === 'opaque')) this.preload.ok++;
-          else this.preload.fail++;
+          if(res && (res.ok || res.type === 'opaque')){
+            this.preload.ok++;
+            // 讀完 body 確保 SW 真係完成 cache.put，唔好留半截 stream
+            try{ return res.arrayBuffer ? res.arrayBuffer().catch(()=>{}) : null; }catch(e){}
+          } else this.preload.fail++;
         })
         .catch(()=>{ this.preload.fail++; })
         .finally(()=>{
@@ -1105,7 +1108,7 @@ const App = {
     this.audioEl.preload = 'auto';
     this.audioEl.setAttribute('playsinline','');
     this.audioEl.addEventListener('ended', ()=>this._nextAudio());
-    this.audioEl.addEventListener('error', ()=>this._audioFallback());
+    this.audioEl.addEventListener('error', ()=>this._audioFallback('error'));
     this.audioEl.addEventListener('timeupdate', ()=>{ this._syncPositionState(); this.updateVoiceBar(); });
     this.audioEl.addEventListener('play', ()=>this._setPlaybackState('playing'));
     this.audioEl.addEventListener('pause', ()=>this._setPlaybackState('paused'));
@@ -1164,6 +1167,7 @@ const App = {
     if(this._bgGuardReady) return;
     this._bgGuardReady = true;
     document.addEventListener('visibilitychange', ()=>{
+      this._pLog(document.hidden?'hidden':'visible', {ref:this._nowRef, playing:this.playing});
       if(document.hidden){
         // 熄屏／切走：唔暫停任何音源，並加固媒體會話狀態
         try{
@@ -1179,11 +1183,16 @@ const App = {
           if(this.audioEl && !this.audioEl.paused){
             navigator.mediaSession.playbackState = 'playing';
           }
+          // 返嚟時如果系統曾經打斷而停咗（我哋本來想播緊）→ 試恢復
+          if(this.playing===true && this.audioEl && this.audioEl.paused && !this.audioEl.ended){
+            this.audioEl.play().catch(()=>{});
+          }
         }catch(e){}
       }
     });
-    // iOS：頁面被隱藏前亦要保持唔停
-    window.addEventListener('pagehide', ()=>{ /* 唔做任何 pause */ });
+    // iOS：頁面被隱藏前亦要保持唔停；記錄落 log 方便日後查真相
+    window.addEventListener('pagehide', ()=>{ this._pLog('pagehide', {ref:this._nowRef, playing:this.playing}); });
+    window.addEventListener('pageshow', ()=>{ this._pLog('pageshow', {ref:this._nowRef, hidden:document.hidden}); });
   },
 
   _setPlaybackState(state){
@@ -1203,11 +1212,21 @@ const App = {
   },
 
   _resumeAny(){
-    if(this.audioEl && this.audioEl.src && this.audioEl.paused){ this.audioEl.play().catch(()=>{}); }
+    if(this.audioEl && this.audioEl.src && this.audioEl.paused){
+      this.playing = true;
+      this._armAudioWatch(this._playToken);
+      this.audioEl.play().catch(()=>{});
+      this.updateVoiceBar(); this._updateNowChip();
+    }
     else if(this.bgMusic && this.bgMusic.paused && this.musicOn){ this.bgMusic.play().catch(()=>{}); }
   },
   _pauseAny(){
-    if(this.audioEl && !this.audioEl.paused) this.audioEl.pause();
+    if(this.audioEl && !this.audioEl.paused){
+      this.playing = 'paused';
+      this._clearAudioWatch();
+      this.audioEl.pause();
+      this.updateVoiceBar(); this._updateNowChip();
+    }
     // 🔴 2026-12-13 輝哥嚴令：神聖本源音樂係「長期播放」，
     //    任何情況都唔准因語音暫停而停音樂 —— 只可以降音量（ducking）。
     if(this.bgMusic && this.musicOn) this.bgMusic.volume = this.MUSIC_VOL;
@@ -1325,10 +1344,64 @@ const App = {
   verseAudioPath(i){ return this.verseUrl(i, this.lang); },
   lessonAudioPath(id){ return `audio/lessons/${id}_${this.lang}.mp3`; },
 
-  // 嘗試播 MP3；失敗（404/解碼錯）→ fallback TTS
+  // ===== 2026-12-15 背景播放穩定性（輝哥：背景播 10-20 分鐘自動退出 APP）=====
+  // 內部播放日誌（只存 localStorage 環形 60 條，唔改介面；有問題時可查真相）
+  _pLog(type, data){
+    try{
+      const k='sheng_play_log';
+      let arr=[]; try{ arr=JSON.parse(localStorage.getItem(k)||'[]'); }catch(e){}
+      if(!Array.isArray(arr)) arr=[];
+      arr.push(Object.assign({t:Date.now(), ty:type}, data||{}));
+      if(arr.length>60) arr=arr.slice(-60);
+      localStorage.setItem(k, JSON.stringify(arr));
+    }catch(e){}
+  },
+  _clearAudioWatch(){
+    if(this._audioWatchTimer){ clearInterval(this._audioWatchTimer); this._audioWatchTimer=null; }
+  },
+  // 緊盯「而家應該播緊」嗰段：系統打斷暫停 → 自動恢復；載入卡死 18 秒 → 當失敗跳下一段
+  _armAudioWatch(token){
+    this._clearAudioWatch();
+    const started=Date.now();
+    this._unexpectedPause=0;
+    this._audioWatchTimer=setInterval(()=>{
+      if(token!==this._playToken){ this._clearAudioWatch(); return; }
+      const a=this.audioEl;
+      if(!a){ this._clearAudioWatch(); return; }
+      if(this.playing!==true) return; // 用戶自己暫停／已停止：唔搞
+      // 1) 我哋想播但系統／來電／耳機事件令佢暫停咗 → 試恢復（最多3次）
+      if(a.paused && !a.ended){
+        if(this._unexpectedPause<3){
+          this._unexpectedPause++;
+          this._pLog('auto-resume', {ref:a._ref, n:this._unexpectedPause});
+          try{ a.play().catch(()=>{}); }catch(e){}
+        }
+        return;
+      }
+      // 2) 載入卡死（背景斷網／檔案有問題）→ 自動跳下一段，唔好靜靜死咗
+      const stuck = a.readyState<2 && a.currentTime===0 && !a.ended;
+      if(stuck && (Date.now()-started)>18000){
+        this._clearAudioWatch();
+        this._pLog('stall', {ref:a._ref});
+        this._audioFallback('stall');
+      }
+    }, 3000);
+  },
+  // 預先抓定後面幾段（令下一段唔使等網絡；背景／熄屏時特別重要）
+  _warmUpcoming(){
+    if(!navigator.onLine) return;
+    try{
+      (this.audioQueue||[]).slice(0,4).forEach(it=>{
+        if(it && it.path) fetch(it.path, {cache:'default'}).then(r=>{ try{ if(r && r.body && r.body.cancel) r.body.cancel(); }catch(e){} }).catch(()=>{});
+      });
+    }catch(e){}
+  },
+  // 嘗試播 MP3（全部用預生成 DAVID MP3，唔轉瀏覽器 Web Speech）
   playAudio(path, fallbackText, fallbackLang, ref, entryId){
     this.stopAudio();
     const a = this.audioEl || (this.audioEl = new Audio());
+    const token = (this._playToken = (this._playToken||0) + 1);
+    a._playToken = token;
     a._fallbackText = fallbackText;
     a._fallbackLang = fallbackLang || this.lang;
     a._ref = ref;
@@ -1348,11 +1421,16 @@ const App = {
     }
     // 若有背景音樂，降低音量（ducking）
     if(this.bgMusic && this.musicOn) this.bgMusic.volume = this.MUSIC_VOL;
+    this._pLog('play', {ref:ref, q:(this.audioQueue||[]).length, hidden:document.hidden});
+    this._warmUpcoming();
     a.play().then(()=>{
+      if(token!==this._playToken) return; // 已被新一次播放取代
       this.playing = true;
+      this._failStreak = 0;
       this.showVoiceBar();
       this.updateVoiceBar();
       this._setPlaybackState('playing');
+      this._armAudioWatch(token);
       if(ref!=null){
         document.querySelectorAll('.verse.speaking').forEach(el=>el.classList.remove('speaking'));
         const targetId=(this._nowEntryId!=null)?this._nowEntryId:ref;
@@ -1360,22 +1438,45 @@ const App = {
         if(el){ el.classList.add('speaking'); el.scrollIntoView({block:'center',behavior:'smooth'}); }
       }
       this._updateNowChip();
-    }).catch(()=>{ this._audioFallback(); });
+    }).catch((err)=>{
+      if(token!==this._playToken) return; // 舊播放被取代造成嘅 reject，唔好影響新播放
+      if(err && (err.name==='AbortError')) return; // 被 pause()／新 load 打斷：唔算失敗
+      this._audioFallback((err&&err.name)||'play-reject');
+    });
   },
 
-  _audioFallback(){
+  _audioFallback(reason){
     const a = this.audioEl;
-    if(!a || a._failed) return;
+    if(!a) return;
+    // 同一次播放（同一個 token）可能同時嚟 'error' 事件 + play() reject → 只處理一次，
+    // 否則會排兩次「跳下一段」，第二次會將新播緊嗰段誤停
+    if(this._audioFallbackToken===a._playToken) return;
+    this._audioFallbackToken=a._playToken;
+    this._clearAudioWatch();
+    this._failStreak = (this._failStreak||0) + 1;
+    this._pLog('fail', {ref:a._ref, r:reason||'error', n:this._failStreak, hidden:document.hidden, online:navigator.onLine});
+    // 🔴 2026-12-15：連續播放中有一段失敗（壞檔／背景斷網／missing mp3），
+    //    自動跳下一段繼續，唔好成個播放靜靜停咗（之後就會被 OS 殺 APP）
+    if(this.audioQueue && this.audioQueue.length && this._failStreak < 10){
+      this.playing = true;
+      this._setPlaybackState('playing');
+      setTimeout(()=>{ this._nextAudio(); }, 350);
+      return;
+    }
     a._failed = true;
     this.playing = false;
+    this._setPlaybackState('paused');
     // 🔴 2026-12-13 輝哥嚴令：絕對唔可以再出女聲。
     //    全部音頻都用預生成 DAVID MP3，任何情況都唔轉去瀏覽器 Web Speech
     //    （手機第一把聲往往係女聲，就係之前女聲嘅真兇）。
     this.toast(({yue:'此段語音載入失敗，請重新整理再試',cmn:'此段语音加载失败，请重新整理再试',en:'Audio failed to load — please refresh',vi:'Tải âm thanh thất bại — vui lòng tải lại'})[this.lang]);
     this.hideVoiceBar();
+    this._updateNowChip();
   },
 
   stopAudio(){
+    this._playToken = (this._playToken||0) + 1;
+    this._clearAudioWatch();
     if(this.audioEl){ try{ this.audioEl.pause(); this.audioEl.currentTime=0; }catch(e){} }
     this.playing = false;
     this._hlRef=null; this._hlLastRef=null; this._hlLastIdx=null; this._hlLastSeg=null; this._hlIdx=-1;
@@ -1384,12 +1485,14 @@ const App = {
   },
 
   _nextAudio(){
+    this._clearAudioWatch();
     // 連續播放：如果有隊列就下一個
     if(this.audioQueue && this.audioQueue.length){
       const nx = this.audioQueue.shift();
       this.playAudio(nx.path, nx.text, nx.lang, nx.ref, nx.entryId);
     } else {
       this.playing=false; this.speakIndex=-1; this.updateVoiceBar(); this.hideVoiceBar();
+      this._setPlaybackState('paused');
       this._updateNowChip();
       // 🔴 2026-12-13 輝哥：語音播完，背景音樂回復正常音量（唔停、唔走）
       if(this.bgMusic && this.musicOn) this.bgMusic.volume = this.MUSIC_VOL;
@@ -1471,8 +1574,8 @@ const App = {
 
   toggleVoice(){
     if(this.playing){
-      if(this.audioEl && !this.audioEl.paused){ this.audioEl.pause(); this.playing='paused'; }
-      else if(this.audioEl && this.audioEl.paused){ this.audioEl.play(); this.playing=true; }
+      if(this.audioEl && !this.audioEl.paused){ this.audioEl.pause(); this.playing='paused'; this._clearAudioWatch(); this._pLog('pause',{ref:this.audioEl._ref}); }
+      else if(this.audioEl && this.audioEl.paused){ this.playing=true; this._armAudioWatch(this._playToken); this.audioEl.play().catch(()=>{}); this._pLog('resume',{ref:this.audioEl._ref}); }
       this.updateVoiceBar();
       this._updateNowChip();
     } else {
